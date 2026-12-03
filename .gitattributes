@@ -1,0 +1,3 @@
+* text=auto
+data/enable1.txt -text
+*.pdf binary
