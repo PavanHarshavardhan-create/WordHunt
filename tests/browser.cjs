@@ -9,6 +9,9 @@ const assert = require("node:assert/strict");
         hasTouch: true,
       });
     for (const p of [a, b]) {
+      await p.emulateMedia({
+        reducedMotion: p === b ? "reduce" : "no-preference",
+      });
       p.setDefaultTimeout(30000);
       p.on("pageerror", (err) => console.error(err.message));
       p.on("console", (msg) => {
@@ -26,6 +29,48 @@ const assert = require("node:assert/strict");
       assert.equal(await p.locator(".stop").count(), 100);
       assert.equal(await p.locator(".stop:disabled").count(), 99);
       assert.equal(await p.locator(".finale").count(), 10);
+      const scenes = [
+        "breakfast",
+        "town",
+        "jungle",
+        "savanna",
+        "volcano",
+        "geometry",
+        "space",
+        "lab",
+        "chess",
+        "studio",
+      ];
+      const effects = new Set();
+      for (const [index, name] of scenes.entries()) {
+        const scene = p.locator("#world-" + index);
+        await scene.evaluate((el) =>
+          el.scrollIntoView({ block: "start", behavior: "instant" }),
+        );
+        await p.waitForFunction(
+          (i) => document.querySelector(".active-world")?.id === "world-" + i,
+          index,
+        );
+        const source = await scene.locator("img").evaluate(async (img) => {
+          await img.decode();
+          return new URL(img.currentSrc).pathname;
+        });
+        assert.equal(source, "/" + name + (p === b ? "-tall" : "") + ".webp");
+        const effect = await scene
+          .locator(".effects svg")
+          .first()
+          .evaluate((el) => el.getAnimations()[0]?.animationName);
+        assert.equal(Boolean(effect), p === a);
+        effects.add(effect);
+        if (name === "jungle" || name === "lab") {
+          await scene.screenshot({
+            path: "tmp/" + name + (p === b ? "-phone" : "") + ".png",
+            animations: "disabled",
+          });
+        }
+      }
+      if (p === a) assert.equal(effects.size, 10);
+      await p.evaluate(() => window.scrollTo(0, 0));
       await p.waitForTimeout(500);
       await p.screenshot({
         path: p === a ? "tmp/map.png" : "tmp/map-phone.png",
@@ -126,3 +171,4 @@ const assert = require("node:assert/strict");
     await browser.close();
   }
 })();
+

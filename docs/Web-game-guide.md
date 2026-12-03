@@ -70,7 +70,22 @@ There is no frontend framework or third-party Python runtime package. The browse
 
 ### Animation decisions
 
-Solo journey uses two original AI-generated candy landscapes, compressed to local WebP files for wide and narrow screens. Each world changes the palette and alternate worlds mirror the layout. The SVG road and HTML buttons use the same percentage coordinates so the stops stay on the curve when the window resizes. CSS animates the road markings and the player's avatar. A star marks a cleared level, a lock marks a future level and a crown marks the hard finale. The World selector previews any chapter. The Level button scrolls back to the current stop. Unlocks still come from server records for the chosen board size. There is no additional runtime library.
+Solo journey pairs each topic with original AI-generated artwork, an accent color and a small SVG illustration. HTML `picture` selects a portrait WebP at widths up to 740 pixels and a landscape WebP above that. The browser can defer loading distant maps. The artwork is static. CSS keyframes animate the SVG foreground only in the active world. Pausing animations leaves the scenery and controls visible. The effects ignore pointer input and are hidden from screen readers.
+
+| Topic | Setting | Moving detail |
+| --- | --- | --- |
+| Everyday | Breakfast table | Sparkles in the morning light |
+| Community | Town square | Bobbing balloons |
+| Animals | Rainforest | Butterflies with flapping wings |
+| Mammals | Savanna | A trail of paw prints |
+| Earth | Volcanic island | Rising embers |
+| Maths | Geometry workshop | Rotating cubes |
+| Physics | Observatory | Shooting stars |
+| Chemistry | Laboratory | Rising bubbles |
+| Games | Chess kingdom | Rolling dice |
+| Prompt engineering | Robot studio | Chat bubbles with typing dots |
+
+The SVG road and HTML buttons use the same percentage coordinates so the stops stay on the curve when the window resizes. CSS animates the road markings and the player's avatar. A star marks a cleared level, a lock marks a future level and a crown marks the hard finale. The World selector previews any chapter. The Level button scrolls back to the current stop. Unlocks still come from server records for the chosen board size. There is no additional runtime library.
 
 CSS transitions lift cards and tilt their illustrations on hover. Keyframes float the letter tiles, pulse stars, open dialogs and highlight the chapter portal. An IntersectionObserver watches newly visible cards and sections. Each reveal runs once per render using the Web Animations API. The same API shakes the board after an invalid submission and moves short-lived confetti on success. SVG lines connect selected cells. Web Audio oscillators generate short notes without audio files.
 
@@ -177,3 +192,4 @@ The script uses separate guest contexts, desktop and phone viewports, mouse drag
 ## Demo recovery
 
 If the page cannot connect, check that the terminal is running and the URL uses the correct port. If port 8000 is busy, use `python server.py --port 8001`. If both windows show the same player, use a separate browser profile. If pairing stalls, keep both windows active or select the practice bot. Use the loopback default for presentations. This demo server is unsuitable for public hosting.
+
