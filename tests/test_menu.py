@@ -20,6 +20,8 @@ class MenuTests(unittest.TestCase):
         self.assertIn("Word count: 2 | Total score: 7\nLongest: CATS", output)
         self.assertIn("Choose a word from the results", output)
         self.assertIn("4S", output)
+        self.assertIn("CATS | Follow the numbers from 1.", output)
+        self.assertIn("(row, column) from 1", output)
         self.assertIn("(1,1) -> (2,2) -> (3,3) -> (4,4)", output)
         self.assertIn("(1,1) -> (2,2) -> (3,3)\n", output)
 
@@ -27,8 +29,24 @@ class MenuTests(unittest.TestCase):
         output = self.play(["1", "bad", "1", "caxx", "xaxx", "xxtx", "xxxs",
                             "", "1", "x" * 16, "0"])
         self.assertIn("Invalid board", output)
+        self.assertIn("Choose 1 to try again.", output)
         self.assertIn("Total score: 7", output)
         self.assertIn("No valid words\nWord count: 0 | Total score: 0\nLongest: None", output)
+
+    def test_retry_only_bad_row_and_keep_previous_rows(self):
+        output = self.play(["1", "caxx", "xaxx", "xx!", "xx3x", "xxtx", "xxxs", "", "0"])
+        self.assertEqual(output.count("Retry row 3"), 2)
+        self.assertIn("Total score: 7", output)
+
+    def test_cancel_partly_entered_board(self):
+        output = self.play(["1", "caxx", "", "0"])
+        self.assertNotIn("Total score:", output)
+        self.assertEqual(output.count("1. Solve my board"), 2)
+
+    def test_failed_dictionary_switch_identifies_active_dictionary(self):
+        output = self.play(["3", "3", str(DEMO.parent), "2", "", "0"])
+        self.assertIn("Still using Four-word demo | demo.txt (4 words)", output)
+        self.assertIn("Total score: 7", output)
 
     def test_retry_dictionary_and_reuse_trie_for_two_boards(self):
         output = self.play(["2", "3", "2", "2", "", "2", "", "0"], DEMO.parent)
@@ -41,6 +59,7 @@ class MenuTests(unittest.TestCase):
         draw.assert_not_called()
         self.assertIn("positive whole number", output)
         self.assertIn("between 1 and 4", output)
+        self.assertIn("For full ENABLE1, type M, then 3, then 1.", output)
 
     def test_limit_message_then_lower_target_and_inspect_path(self):
         boards = ["x" * 16, "x" * 16, EXAMPLE.lower()]

@@ -1,6 +1,6 @@
 # WordHunt
 
-An offline Python project for 4 × 4 word puzzles. **Week 3** adds random board generation to the solver, scoring and numbered word paths.
+An offline Python project for solving and generating 4 × 4 word puzzles. **Week 4** includes the tested menu, results report and mentor demo.
 
 [Final PRD](<PRD WordHunt — 4x4 Word Hunt Solver & Board Generator.md>) · [Mentor PDF](<PRD WordHunt — 4x4 Word Hunt Solver & Board Generator.pdf>)
 
@@ -15,6 +15,26 @@ python -m unittest -v
 ```
 
 The first command opens the menu with the four-word demo dictionary. The second starts with ENABLE1. Quit with **0** before running the next command. The third runs the tests. On Windows, you can also use `py`.
+
+## Week 4 review
+
+| Mentor material | Read online | Print |
+| --- | --- | --- |
+| Test results and limitations | [Report](docs/WordHunt_Results.md) | [One-page PDF](docs/WordHunt_Results.pdf) |
+| Step-by-step live demo | [Presenter guide](docs/WordHunt_Demo.md) | [One-page PDF](docs/WordHunt_Demo.pdf) |
+
+The menu accepts a board in one line or four rows. If you mistype row 2, 3 or 4, re-enter just that row. Press Enter on a blank line to cancel board entry. At the generation target prompt, type **M** to return to the menu.
+
+### First-time-user check still to do
+
+Start with `python main.py`. Give a new user the example board on paper and ask them to solve it, inspect a word path, generate a board with at least 20 words and return to the menu. Keep the presenter guide out of sight. Record which tasks they finish without help, where they hesitate and the exact prompt they find unclear. After any changes, repeat the check and rerun the tests.
+
+### Data used during play
+
+- A board is 16 lowercase letters in row order. Each tile supplies one letter, including Q.
+- A match maps one spelling to its first path of touching tiles. Coordinates start at 0 in code and 1 on screen. Each tile can appear once per path.
+- The score equals the word length. The summary shows the distinct word count, total points and all longest ties.
+- Generation adds the requested minimum N and the number of boards tried. The menu shows the active dictionary and its cleaned size.
 
 ## Week 3 walkthrough
 

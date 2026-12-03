@@ -28,6 +28,8 @@ def show_results(board, matches, label):
     ranked, total, longest = score_words(matches)
     print(f"\nDictionary: {label}")
     show_grid(board)
+    if ranked:
+        print("Words (points)")
     for word, score in ranked:
         print(f"{word.upper()} ({score})")
     if not ranked:
@@ -36,43 +38,51 @@ def show_results(board, matches, label):
     print("Longest:", ", ".join(longest).upper() or "None")
 
     while matches:
-        word = input("Type a word to see its path, or press Enter for the menu: ").strip()
+        word = input("Type a listed word for its path, or press Enter for the main menu: ").strip()
         if not word:
             return
         if not word.isascii() or word.lower() not in matches:
             print("Choose a word from the results above.")
             continue
         path = matches[word.lower()]
+        print(f"{word.upper()} | Follow the numbers from 1.")
         show_grid(board, path)
         # Python indices start at 0. Players count rows and columns from 1.
-        print(" -> ".join(f"({r+1},{c+1})" for r, c in path))
+        print("(row, column) from 1:", " -> ".join(f"({r+1},{c+1})" for r, c in path))
 
 
 def read_board():
-    print("Enter 16 letters or four rows of 4. A blank line cancels.")
-    first = input("Board or row 1: ").strip()
+    print("Enter letters A-Z from left to right, starting with the top row.")
+    print("Use no spaces. Press Enter on a blank line to return to the main menu.")
+    first = input("Whole board (16 letters) or row 1 (4 letters): ").strip()
     if not first:
         return None
-    if len(first) != BOARD_SIZE:
+    if len(first) == BOARD_SIZE * BOARD_SIZE:
         return parse_board(first)
+    if len(first) != BOARD_SIZE or not (first.isascii() and first.isalpha()):
+        raise ValueError("Enter 16 letters A-Z for the board or 4 for row 1.")
     rows = [first]
-    for number in range(2, BOARD_SIZE + 1):
-        row = input(f"Row {number}: ").strip()
+    while len(rows) < BOARD_SIZE:
+        number = len(rows) + 1
+        row = input(f"Row {number} (4 letters): ").strip()
         if not row:
             return None
+        if len(row) != BOARD_SIZE or not (row.isascii() and row.isalpha()):
+            print(f"Retry row {number} with exactly 4 letters A-Z.")
+            continue
         rows.append(row)
     return parse_board(rows)
 
 
 def choose_dictionary():
-    print("1. ENABLE1   2. Four-word demo   3. Local UTF-8 file   0. Back")
+    print("1. Full ENABLE1   2. Four-word demo   3. Local UTF-8 file   0. Back")
     choice = input("Dictionary choice: ").strip()
     if choice == "1":
         return DEFAULT_DICTIONARY
     if choice == "2":
         return DEMO
     if choice == "3":
-        name = input("File path (blank to cancel): ").strip().strip('"')
+        name = input("Path to a UTF-8 file with one word per line (blank to cancel): ").strip().strip('"')
         return Path(name) if name else None
     if choice != "0":
         print("Choose 1, 2, 3 or 0.")
@@ -113,15 +123,20 @@ def run_menu(path):
                 words, counts, _ = load_dictionary(path)
             except ValueError as error:
                 print(error)
+                if root is not None:
+                    print(f"Still using {label}.")
                 print("Choose 3 to try another dictionary.")
             else:
                 root = build_trie(words)
                 label = f"{path.name} ({counts['accepted']:,} words)"
+                using_demo = path.resolve() == DEMO
+                if using_demo:
+                    label = f"Four-word demo | {label}"
             path = None  # Reuse this trie until the dictionary changes.
 
         print(f"\nWordHunt | Dictionary: {label}")
         print("1. Solve my board")
-        print("2. Solve the PRD example board with the current dictionary")
+        print("2. Solve the example board with the current dictionary")
         print("3. Change dictionary")
         print("4. Generate a board")
         print("0. Quit")
@@ -135,12 +150,14 @@ def run_menu(path):
                 print("Choose 3 to load a dictionary first.")
                 continue
             if choice == "4":
+                if using_demo:
+                    print("Demo words are rare on random boards. For full ENABLE1, type M, then 3, then 1.")
                 generate_from_menu(root, counts["accepted"], label)
                 continue
             try:
                 board = read_board() if choice == "1" else parse_board(EXAMPLE)
             except ValueError as error:
-                print(f"Invalid board: {error}")
+                print(f"Invalid board: {error} Choose 1 to try again.")
                 continue
             if board is not None:
                 show_results(board, solve_board(board, root), label)
