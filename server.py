@@ -27,6 +27,17 @@ def require(condition, message="Invalid choice"):
         raise ValueError(message)
 
 
+def whole_number(value, label):
+    """Accept an integer or an ASCII digit string without truncating values."""
+    if type(value) is int:
+        return value
+    if isinstance(value, str):
+        digits = value.strip()
+        if digits.isascii() and digits.isdecimal():
+            return int(digits)
+    raise ValueError(f"{label} must be a whole number.")
+
+
 def clean(value, limit):
     require(isinstance(value, str) and len(value) <= limit)
     return value.strip()
@@ -201,8 +212,9 @@ def action(players, uid, data, now):
                 ("hobbies", 100),
             ]
         }
-        require(info["name"] and data["avatar"] in range(8))
-        p["profile"] = dict(**info, avatar=int(data["avatar"]))
+        avatar = whole_number(data["avatar"], "Avatar")
+        require(info["name"] and avatar in range(8))
+        p["profile"] = dict(**info, avatar=avatar)
     elif op in ("add", "note", "chat", "invite"):
         i = data["friend"]
         require(i != uid and i in players)
@@ -244,10 +256,10 @@ def action(players, uid, data, now):
     elif op == "cancel":
         p["waiting"] = None
     elif op in ("solo", "task", "custom"):
-        n = int(data["n"])
+        n = whole_number(data["n"], "Board size")
         require(n in SIZES)
         if op == "solo":
-            number = int(data["number"])
+            number = whole_number(data["number"], "Level")
             require(
                 1 <= number <= 100
                 and (number == 1 or f"s-{n}-{number-1}" in p["records"]),
@@ -258,12 +270,12 @@ def action(players, uid, data, now):
             key = f"s-{n}-{number}"
             b = puzzle(n, list(TOPICS)[theme], difficulty, key, anchor=anchor)
         else:
-            theme = int(data["theme"])
+            theme = whole_number(data["theme"], "Theme")
             difficulty = data["difficulty"]
             require(theme in range(10) and difficulty in DIFFICULTIES)
             topic = list(TOPICS)[theme]
             if op == "task":
-                variant = int(data["variant"])
+                variant = whole_number(data["variant"], "Hunt")
                 require(variant in range(3))
                 key = f"t-{n}-{theme}-{difficulty}-{variant}"
                 b = puzzle(
@@ -275,7 +287,7 @@ def action(players, uid, data, now):
                 )
             else:
                 key = ""
-                count = int(data["count"])
+                count = whole_number(data["count"], "Target count")
                 require(2 <= count <= {4: 4, 6: 8, 9: 12}[n])
                 b = puzzle(
                     n,
@@ -293,7 +305,8 @@ def action(players, uid, data, now):
                 finish(players, uid, now, "left")
             p["game"] = None
         elif g["status"] == "playing":
-            require(data["index"] == g["index"])
+            index = whole_number(data["index"], "Round index")
+            require(index == g["index"])
             b = g["boards"][g["index"]]
             if op == "hint":
                 require(g["mode"] in ("solo", "custom"))
@@ -357,9 +370,14 @@ def request(token, data):
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         name = self.path.split("?")[0][1:] or "index.html"
-        if name not in {p.name for p in WEB.iterdir() if p.is_file()}:
+        # Serve only direct children of web/ or web/images/. Never expose player data.
+        folder = WEB
+        if name.startswith("images/"):
+            folder = WEB / "images"
+            name = name.removeprefix("images/")
+        if name not in {p.name for p in folder.iterdir() if p.is_file()}:
             return self.send_error(404)
-        body = (WEB / name).read_bytes()
+        body = (folder / name).read_bytes()
         self.send_response(200)
         self.send_header(
             "Content-Type",

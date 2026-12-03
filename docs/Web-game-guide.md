@@ -10,8 +10,8 @@ The intended users are learners who enjoy short puzzles and teachers running sma
 
 Before presenting, run `python server.py` from the project root and visit [the dashboard](http://127.0.0.1:8000). Keep the terminal running. For a clean rehearsal, use `python server.py --db output/rehearsal.sqlite --port 8001` and visit port 8001. Keep the same hostname throughout. No internet or package installation is required for gameplay.
 
-1. **First 20 seconds.** Read the pitch. Show the four illustrated cards. Open the question-mark button to explain controls and the animation switch. Sound is optional.
-2. **Next 50 seconds.** Choose Solo journey, 4 × 4, level 1. Drag RAIN and CUP. Click Hint if you forget a route. Use the next level button to demonstrate unlocking, then return to Discovered to show the two meanings.
+1. **First 20 seconds.** Read the pitch. Show the Solo journey banner and the three ways to play below it. Open the question-mark button to explain controls and the animation switch. Sound is optional.
+2. **Next 50 seconds.** Choose Play level 1 on a new profile, or choose View map, select 4 × 4 and replay level 1. Drag RAIN and CUP. Click Hint if you forget a route. Show the newly unlocked level on the map, then open Discovered to show the two meanings.
 3. **Next 40 seconds.** Open Tasks, choose Easy and Everyday Hunt 1. Trace the same two words on a different board. Show the timer, completion message and 10 points in Rankboard. Switch to Hard to explain recall from definitions.
 4. **Next 40 seconds.** Have a partner ready in another browser profile. Open Multiplayer and choose Find a player on both screens. Compare the boards and watch the opponent’s words update. If presenting alone, choose the practice bot.
 5. **Final 30 seconds.** Open Profile and hover over today’s activity square. Explain the difference between a replay, a player level and a ranking point.
@@ -25,13 +25,13 @@ Count rows from the top and columns from the left, both starting at 1. Each pair
 | Solo 4 × 4 level 1 | (2,3) → (1,4) → (2,4) → (3,4) | (4,2) → (4,1) → (3,2) |
 | Easy Everyday task 1 | (1,2) → (2,1) → (1,1) → (2,2) | (3,4) → (3,3) → (3,2) |
 
-A drag submits on release. With taps, press Submit. Step back one tile to undo or Clear to restart. With a keyboard, focus a tile, move with arrow keys, select with Space and submit with Enter. On phones, swipe across the clues. Solo and custom hints number the route briefly. If time runs out, missed targets and definitions appear.
+A drag submits on release. With taps, press Submit. Step back one tile to undo or choose Clear to restart. With a keyboard, press Tab to enter the board, move with arrow keys, select with Space and submit with Enter. Tab again to leave the board. On phones, swipe across the clues. Solo and custom hints number the route briefly. If time runs out, missed targets and definitions appear.
 
 ## What is in the product?
 
 | Screen | What the player can do |
 | --- | --- |
-| Dashboard | Choose a mode, inspect progress, toggle sound and read the rules. |
+| Dashboard | Continue the 4 × 4 Solo journey or open View map to choose another size. Choose other modes, inspect progress, toggle sound and read the rules. |
 | Solo journey | Play 100 sequential levels for each of 4 × 4, 6 × 6 and 9 × 9. Each size has its own unlock sequence. |
 | Tasks | Choose a size and difficulty. Ten topics × three variants × three difficulties gives 90 tasks per size and 270 in total. Cards show the best target count and fastest successful time. |
 | Create new | Choose topic, size, difficulty and exact target count. The server generates a fresh timed practice board. |
@@ -49,49 +49,50 @@ The browser draws the interface. Python owns the rules and clock. SQLite stores 
 | File or component | Responsibility |
 | --- | --- |
 | `web/index.html` | Loads the page shell, local stylesheets and scripts in order. |
-| `web/journey.js`, `web/journey.css` | Draw the solo world map and position level buttons on a curved SVG road. |
-| `web/app.js` | Navigation, input, game display, polling, graph filters, activity squares, animation and optional sound. |
-| `web/style.css` | Dark layout, responsive grids, page palettes, focus outlines, hover effects and keyframes. |
-| `web/art.js`, `web/mark.svg` | Original word tiles, stars, orbit, mode illustrations and logo, drawn as scalable vector shapes. |
+| `web/app.js` | Navigation, dashboard, game setup, requests to the server, polling and optional sound. |
+| `web/style.css` | Shared colors, fonts, navigation, controls and responsive layouts. |
+| `web/journey.js`, `web/journey.css` | Solo map, level buttons, artwork selection and scrolling. |
+| `web/board.js`, `web/board.css` | Tile input, timer, clues, hints and match results. |
+| `web/community.js` | Friends, chat, collected words, rankings, profile and project overview. |
+| `web/images/`, `web/mark.svg` | Local WebP illustrations and the Word Hunt logo. |
 | `web/icons.js` | Local subset of Lucide icon shapes. |
 | `vocabulary.txt` | Ten topics with 12 distinct words and short definitions each. |
 | `game.py` | Board construction, neighbour checks, target validation and duel difficulty schedule. |
 | `server.py` | HTTP, guest sessions, SQLite transactions, progression, scoring, social features and matches. |
 | `tests/test_game.py`, `tests/browser.cjs` | Rule tests and an optional two-browser walkthrough. |
 
+### Where to edit or look for a bug
+
+Open the named file and use Ctrl+F to find the function or CSS selector. Change one thing, save and reload the page. Restart `python server.py` after editing Python or the vocabulary.
+
+| What you see | Where to start |
+| --- | --- |
+| Wrong text, link or color on the dashboard | Look in `dashboard()` or `navigation()` in `web/app.js`. Shared colors are under `:root` in `web/style.css`. |
+| Misplaced level or wrong picture | Edit `stops` or `scenes` in `web/journey.js`. Check both the wide and tall files in `web/images/`. |
+| A level appears locked | Check the board size, then `soloCleared()` in `web/journey.js`. In `server.py`, `action()` checks the previous level's record for that size. |
+| A tile is skipped or a word is rejected | Follow `pick()` and `submitPath()` in `web/board.js`. The `trace` request reaches `action()` in `server.py`, then `match()` in `game.py`. |
+| Wrong ranking or missing chat | Start with `ranking()` or `social()` in `web/community.js`. Compare the displayed values with the data returned by `view()` in `server.py`. |
+
+If a button does nothing, press F12 in Edge, open **Console** and repeat the action. Click the first error's file and line number. For a failed save or move, open **Network**, select the relevant `api` request and compare **Payload** with **Response**. Check the `op` field to distinguish your action from automatic `state` requests.
+
 ### Libraries and assets
 
 There is no frontend framework or third-party Python runtime package. The browser runs plain HTML, CSS and JavaScript. These are the dependencies worth naming in an interview.
 
 - **Python standard library.** `http.server` handles local requests, `http.cookies` reads the player cookie, `sqlite3` stores data and `json` encodes messages. `random` generates reproducible puzzles. `secrets` generates guest tokens, match identifiers and fresh seeds. `time` supplies server timestamps. `pathlib`, `mimetypes`, `argparse` and `contextlib` support files, startup options and connection cleanup.
-- **Typography.** DM Sans provides readable controls and body text. Fraunces provides the headline and tile lettering. Latin variable WOFF2 files come from [Fontsource DM Sans](https://fontsource.org/fonts/dm-sans) and [Fontsource Fraunces](https://fontsource.org/fonts/fraunces), package version 5.3.0. Both ship with SIL Open Font License notices.
+- **Typography.** DM Sans provides controls and body text. Fraunces provides headings. Latin variable WOFF2 files come from [Fontsource DM Sans](https://fontsource.org/fonts/dm-sans) and [Fontsource Fraunces](https://fontsource.org/fonts/fraunces), package version 5.3.0. Both ship with SIL Open Font License notices.
 - **Icons.** [Lucide](https://lucide.dev/) provides outlined navigation and control icons, extracted from lucide-static 1.87.0. Its license file includes the ISC and MIT notices. Keep all three license files with the assets. Avatar and topic emoji use the device’s fonts and can vary by platform.
 - **Development only.** Python unittest checks the rules. Playwright Core 1.65.2 drives installed Microsoft Edge through Node.js. Black and Prettier format source code. Players need none of these development downloads.
 
-### Animation decisions
+### Design and motion
 
-Solo journey pairs each topic with original AI-generated artwork, an accent color and a small SVG illustration. HTML `picture` selects a portrait WebP at widths up to 740 pixels and a landscape WebP above that. The browser can defer loading distant maps. The artwork is static. CSS keyframes animate the SVG foreground only in the active world. Pausing animations leaves the scenery and controls visible. The effects ignore pointer input and are hidden from screen readers.
+The local *UI and Design Reference Catalog* recommends keeping one consistent style and adapting useful patterns to the existing code. The progress indicator on [Duolingo's task screen on Mobbin](https://mobbin.com/explore/screens/0e84d23b-8cbe-4abd-b83b-0e912d8f9afa) informed the dashboard. The Solo journey banner groups the next level with the progress bar. The illustrated landscape, ivory background and forest-green controls establish the adventure theme.
 
-| Topic | Setting | Moving detail |
-| --- | --- | --- |
-| Everyday | Breakfast table | Sparkles in the morning light |
-| Community | Town square | Bobbing balloons |
-| Animals | Rainforest | Butterflies with flapping wings |
-| Mammals | Savanna | A trail of paw prints |
-| Earth | Volcanic island | Rising embers |
-| Maths | Geometry workshop | Rotating cubes |
-| Physics | Observatory | Shooting stars |
-| Chemistry | Laboratory | Rising bubbles |
-| Games | Chess kingdom | Rolling dice |
-| Prompt engineering | Robot studio | Chat bubbles with typing dots |
+The world scenes are original AI-generated artwork. Each topic has two WebP files in `web/images/`. HTML `picture` selects the tall image at widths up to 740 pixels and the wide image above that. The browser can defer loading distant worlds.
 
-The SVG road and HTML buttons use the same percentage coordinates so the stops stay on the curve when the window resizes. CSS animates the road markings and the player's avatar. A star marks a cleared level, a lock marks a future level and a crown marks the hard finale. The World selector previews any chapter. The Level button scrolls back to the current stop. Unlocks still come from server records for the chosen board size. There is no additional runtime library.
+The dashed SVG trail and level buttons use the same percentage coordinates. The avatar marks the current level, a star marks a cleared level, a lock marks a future level and a crown marks the Hard finale. **World** previews a chapter. **Level** returns to the current stop. The illustrations and trail stay still.
 
-CSS transitions lift cards and tilt their illustrations on hover. Keyframes float the letter tiles, pulse stars, open dialogs and highlight the chapter portal. An IntersectionObserver watches newly visible cards and sections. Each reveal runs once per render using the Web Animations API. The same API shakes the board after an invalid submission and moves short-lived confetti on success. SVG lines connect selected cells. Web Audio oscillators generate short notes without audio files.
-
-The page checks the system’s reduced-motion preference at startup. The help dialog also lets the player pause animations. Most movement uses transforms and opacity. The timer is independent of animation, and clicks and keyboard actions work without hover. Frame rate has not been benchmarked.
-
-Design references include [MDN on Element.animate](https://developer.mozilla.org/en-US/docs/Web/API/Element/animate), [MDN on Intersection Observer](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) and [web.dev’s animation performance guide](https://web.dev/articles/animations-guide).
+The page reads the system's reduced-motion preference at startup. Players can pause animations in **How to play**. Motion is used for feedback and scrolling, with no effect on the timer or game rules. SVG lines connect selected cells. Optional notes come from Web Audio, so there are no sound files to download.
 
 ## The key algorithm
 
@@ -120,7 +121,7 @@ With B cells, each shuffle step can scan or reverse O(B) cells and there are O(B
 | 6 × 6 | 4 targets | 6 targets | 8 targets |
 | 9 × 9 | 6 targets | 9 targets | 12 targets |
 
-Each solo chapter has four Easy levels, five Medium levels and a Hard finale. The portal button opens the next topic. The final chapter ends the journey for that size. Topics are Everyday, Community, Animals, Mammals, Earth, Maths, Physics, Chemistry, Games and Prompt engineering.
+Each solo chapter has four Easy levels, five Medium levels and a Hard finale. After a finale, the results screen offers a button to enter the next topic. The final chapter ends the journey for that size. Topics are Everyday, Community, Animals, Mammals, Earth, Maths, Physics, Chemistry, Games and Prompt engineering.
 
 Easy and Medium show spellings and definitions. Hard hides each spelling behind dots until it is found. Solo is untimed. A task’s allowance is the number of board cells plus the total target letters multiplied by 6, 5 or 4 seconds for Easy, Medium or Hard. RAIN and CUP on Easy get 16 + 7 × 6 = 58 seconds. These are design settings. Automated checks establish consistency and solvability. Human playtesting is needed to establish comfort and fairness.
 
@@ -192,4 +193,3 @@ The script uses separate guest contexts, desktop and phone viewports, mouse drag
 ## Demo recovery
 
 If the page cannot connect, check that the terminal is running and the URL uses the correct port. If port 8000 is busy, use `python server.py --port 8001`. If both windows show the same player, use a separate browser profile. If pairing stalls, keep both windows active or select the practice bot. Use the loopback default for presentations. This demo server is unsuitable for public hosting.
-

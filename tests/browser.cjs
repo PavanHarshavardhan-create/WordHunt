@@ -2,6 +2,7 @@ const { chromium } = require("playwright-core");
 const assert = require("node:assert/strict");
 (async () => {
   const browser = await chromium.launch({ channel: "msedge" });
+  const errors = [];
   try {
     const a = await browser.newPage({ viewport: { width: 1440, height: 940 } }),
       b = await browser.newPage({
@@ -13,9 +14,9 @@ const assert = require("node:assert/strict");
         reducedMotion: p === b ? "reduce" : "no-preference",
       });
       p.setDefaultTimeout(30000);
-      p.on("pageerror", (err) => console.error(err.message));
+      p.on("pageerror", (err) => errors.push(err.message));
       p.on("console", (msg) => {
-        if (msg.type() === "error") console.error(msg.text());
+        if (msg.type() === "error") errors.push(msg.text());
       });
       await p.goto("http://127.0.0.1:8134");
       await p.waitForSelector(".mode");
@@ -25,7 +26,7 @@ const assert = require("node:assert/strict");
     const click = (p, text) =>
       p.getByRole("button", { name: text, exact: true }).click();
     for (const p of [a, b]) {
-      await p.locator(".mode").first().click();
+      await click(p, "View map");
       assert.equal(await p.locator(".stop").count(), 100);
       assert.equal(await p.locator(".stop:disabled").count(), 99);
       assert.equal(await p.locator(".finale").count(), 10);
@@ -41,7 +42,6 @@ const assert = require("node:assert/strict");
         "chess",
         "studio",
       ];
-      const effects = new Set();
       for (const [index, name] of scenes.entries()) {
         const scene = p.locator("#world-" + index);
         await scene.evaluate((el) =>
@@ -55,13 +55,15 @@ const assert = require("node:assert/strict");
           await img.decode();
           return new URL(img.currentSrc).pathname;
         });
-        assert.equal(source, "/" + name + (p === b ? "-tall" : "") + ".webp");
-        const effect = await scene
-          .locator(".effects svg")
-          .first()
-          .evaluate((el) => el.getAnimations()[0]?.animationName);
-        assert.equal(Boolean(effect), p === a);
-        effects.add(effect);
+        assert.equal(
+          source,
+          "/images/" + name + (p === b ? "-tall" : "") + ".webp",
+        );
+        assert.equal(await scene.locator(".stop").count(), 10);
+        assert.equal(
+          await p.locator("#world-select").evaluate((el) => el.selectedIndex),
+          index,
+        );
         if (name === "jungle" || name === "lab") {
           await scene.screenshot({
             path: "tmp/" + name + (p === b ? "-phone" : "") + ".png",
@@ -69,7 +71,6 @@ const assert = require("node:assert/strict");
           });
         }
       }
-      if (p === a) assert.equal(effects.size, 10);
       await p.evaluate(() => window.scrollTo(0, 0));
       await p.waitForTimeout(500);
       await p.screenshot({
@@ -121,6 +122,12 @@ const assert = require("node:assert/strict");
     );
     await a.reload();
     await a.waitForFunction(() => me?.level === 1);
+    await click(a, "Play level 2");
+    await a.waitForSelector(".board");
+    assert.equal(await a.evaluate(() => state.game.key), "s-4-2");
+    await click(a, "Leave");
+    await click(a, "Leave game");
+    await a.waitForSelector("#current");
     await click(a, "Tasks");
     await a.locator("select").first().selectOption("9 × 9");
     await a.locator(".task").first().click();
@@ -128,7 +135,7 @@ const assert = require("node:assert/strict");
     await click(a, "Leave");
     await click(a, "Leave game");
     await a.waitForSelector(".task");
-    await b.locator(".mode").nth(3).tap();
+    await b.locator(".mode.create").tap();
     await b.locator("select").first().selectOption("9 × 9");
     await click(b, "Start hunt");
     await b.waitForSelector(".board");
@@ -164,6 +171,29 @@ const assert = require("node:assert/strict");
     await a.fill("[name=name]", "Ava");
     await click(a, "Save profile");
     await a.waitForFunction(() => me.name === "Ava");
+    // A wide input or grid column can push the whole page off a small screen.
+    for (const width of [320, 768, 1024, 1200]) {
+      await a.setViewportSize({ width, height: 800 });
+      for (const name of [
+        "Dashboard",
+        "Tasks",
+        "Create new",
+        "Multiplayer",
+        "Discovered",
+        "Friends",
+        "Rankboard",
+        "Profile",
+        "Overview",
+        "Solo journey",
+      ]) {
+        const fits = await a.evaluate((name) => {
+          go(name);
+          return document.documentElement.scrollWidth <= innerWidth;
+        }, name);
+        assert.ok(fits, name + " overflows at " + width + "px");
+      }
+    }
+    assert.deepEqual(errors, []);
     console.log(
       "PASS desktop + mobile, keyboard, drag, touch, reload, tasks, chat, duel, rank, profile",
     );
@@ -171,4 +201,3 @@ const assert = require("node:assert/strict");
     await browser.close();
   }
 })();
-

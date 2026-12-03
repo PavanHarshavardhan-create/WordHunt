@@ -19,11 +19,21 @@ def adjacent(a, b, n):
 
 
 def puzzle(n, topic, difficulty, seed, count=None, anchor=0):
-    assert n in SIZES and difficulty in DIFFICULTIES
+    if type(n) is not int or n not in SIZES:
+        raise ValueError(f"Board size must be one of {SIZES}.")
+    if not isinstance(topic, str) or topic not in TOPICS:
+        raise ValueError("Choose a known topic.")
+    if not isinstance(difficulty, str) or difficulty not in DIFFICULTIES:
+        raise ValueError(f"Difficulty must be one of {DIFFICULTIES}.")
+    if type(anchor) is not int:
+        raise ValueError("Anchor must be a whole number.")
     rng = random.Random(seed)
     grade = DIFFICULTIES.index(difficulty)
     limit = {4: 4, 6: 8, 9: 12}[n]
-    count = count or limit - (2 - grade) * (limit // 4)
+    if count is None:
+        count = limit - (2 - grade) * (limit // 4)
+    elif type(count) is not int or not 2 <= count <= limit:
+        raise ValueError(f"Target count must be between 2 and {limit}.")
     pool = list(TOPICS[topic])
     # Two rotated anchors ensure all vocabulary appears across ten levels.
     chosen = [pool[anchor % 12], pool[(anchor + 6) % 12]]
