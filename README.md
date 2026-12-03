@@ -1,6 +1,6 @@
 # WordHunt
 
-A four-week Python project to solve and generate 4 × 4 word puzzles. **Week 1** implements dictionary loading, a trie and grid movement. Board search, scoring, the menu and generation are still ahead.
+A four-week Python project for 4 × 4 word puzzles. **Week 2** adds board search, scoring, an offline menu and numbered word paths. Board generation is planned for Week 3.
 
 [Final PRD](<PRD WordHunt — 4x4 Word Hunt Solver & Board Generator.md>) · [Mentor PDF](<PRD WordHunt — 4x4 Word Hunt Solver & Board Generator.pdf>)
 
@@ -14,7 +14,45 @@ python main.py
 python -m unittest -v
 ```
 
-The first command uses four words. The second uses the full dictionary. The third checks the results against the rules. If Windows recognises `py` instead of `python`, use `py` in these commands.
+The first command opens the menu with the four-word demo dictionary. The second starts with ENABLE1. Quit with **0** before running the next command. The third runs the tests. On Windows, you can also use `py`.
+
+## Week 2 walkthrough
+
+1. Run `python main.py --demo` and choose **2** for the PRD board. Expect **CATS (4), CAT (3), 2 words, 7 points**. CATS is the longest.
+2. Type **CAT** and then **CATS** to see their numbered paths. Press Enter at the word prompt to return to the menu.
+3. Choose **1** to enter 16 letters or four rows of four. Try `CAXXXATXXXXSXXXX`. Both A tiles now work, but each spelling still scores once.
+4. Choose **3** to load ENABLE1, the demo or a local UTF-8 file. Option **2** keeps the active dictionary. With ENABLE1 the same PRD board gives 4 words and 14 points. CATS and TAXA tie for longest.
+
+### Backtracking on paper
+
+Follow `visit` in [solver.py](solver.py). Each call tries one more tile. The shared list `path` contains only tiles used on the current route. The coordinates below start at 1, as in the menu.
+
+```text
+    1 2 3 4
+1   C A X X
+2   X A X X
+3   X X T X
+4   X X X S
+```
+
+| Step | Current letters | What happens |
+| --- | --- | --- |
+| 1 | C | Start at (1,1). Add the tile with `path.append(tile)`. |
+| 2 | CA | Try (1,2) first. T at (3,3) is two rows away. The only C is already in the path, so CAC also fails. |
+| 3 | C | Undo the last step with `path.pop()`. C stays in the path. Resume checking its other neighbours. |
+| 4 | CA → CAT | Try A at (2,2), then T at (3,3). The trie marks CAT as complete. Save `path.copy()` so later changes cannot erase the answer. |
+| 5 | CATS | T has an S child in the trie. Step to (4,4) and save a second path for CATS. |
+| 6 | CAT → CA → C → empty | Remove each last tile as its search finishes. Other routes may reuse released tiles. Repeat from every starting square. |
+
+**Backtracking** means undoing the last choice and trying another. **Prefix pruning** means stopping when the trie has no matching next letter. The board-local `finished` set also skips a branch once it cannot add any new spellings. One failed route alone does not rule out another route through the same letters.
+
+The solver keeps the first path for each spelling in a dictionary. [scoring.py](scoring.py) sorts those spellings by descending length and then alphabetically. It adds their lengths and lists every longest tie. With no matches, the count and score are zero.
+
+Run `python -m unittest tests.test_boards tests.test_menu -v` to check the Week 2 cases. Try tracing SAT by hand. S cannot reach either A in one move.
+
+## Week 1 walkthrough
+
+Use `python main.py --trace cats` for the full cleaning log, trie lookup and neighbour counts. Add `--demo` to use the small dictionary.
 
 ## 1. Load and clean the words
 
@@ -26,7 +64,7 @@ Follow [wordlist.py](wordlist.py) from the top of `load_dictionary`.
 4. Convert to lowercase and keep lengths 3 through 16. A board has only 16 tiles and a word cannot reuse a tile.
 5. Keep unique spellings in a set. Count each rejected line under its first reason. Return the set, counts and fingerprint. The file stays unchanged.
 
-Try saving these five lines as a UTF-8 file named `practice.txt` and run `python main.py --dictionary practice.txt`.
+Try saving these five lines as a UTF-8 file named `practice.txt` and run `python main.py --dictionary practice.txt --trace cats`.
 
 ```text
   CAT
@@ -59,7 +97,7 @@ root
 └── s ── a ──── t*        SAT
 ```
 
-Run `python main.py --demo --trace cats`. At `ca`, there are two possible next letters. At `cat`, the word is complete and the next letter can be `s`. A future solver should record CAT and keep looking.
+Run `python main.py --demo --trace cats`. At `ca`, there are two possible next letters. At `cat`, the word is complete and the next letter can be `s`.
 
 Now run `python main.py --demo --trace car`. There is no `r` child under `ca`, so `find_node` returns `None`. A board search can stop exploring that path immediately.
 
@@ -77,7 +115,3 @@ Python counts from 0. The PRD's top-left tile (1, 1) is (0, 0) in code. Its neig
 ```
 
 Run `python -m unittest tests.test_solver -v`. Read [the tests](tests/test_solver.py) to see how they compare the exact corner list and check all 16 tiles for counts, bounds, row order, duplicates and distance.
-
-## Week 2 preview
-
-On the PRD board, the diagonal spells CATS. CAC is also in the demo dictionary, but would reuse the only C. Try `python main.py --demo --trace cac` to see why a dictionary match alone cannot prove a board path exists. Week 2 will combine the trie and neighbours with a record of tiles already used on each path.
