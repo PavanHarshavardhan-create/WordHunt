@@ -161,8 +161,16 @@ function modal(title, content) {
 function rules() {
   modal(
     "How to play",
-    `<p>Drag through neighbouring tiles, including diagonals. Or tap letters one at a time and press Submit. Keyboard players can use Tab or arrow keys, then Space to select and Enter to submit.</p><p>Step back one tile to undo, or press Escape to clear. Each target has its own tiles. If a route crosses another target, try different matching letters.</p><p>Find every target. Hard boards show definitions as clues. Solo and custom boards offer hints.</p><button onclick="motion=!motion;document.body.classList.toggle('still',!motion);dialog.close()">${motion ? "Pause" : "Enable"} animations</button>`,
+    `<p>Drag through neighbouring tiles, including diagonals. Or tap letters one at a time and press Submit. Keyboard players can use Tab or arrow keys, then Space to select and Enter to submit.</p><p>Step back one tile to undo, or press Escape to clear. Each target has its own tiles. If a route crosses another target, try different matching letters.</p><p>Find every target. Hard boards show definitions as clues. Solo and custom boards offer hints.</p><button onclick="setMotion(!motion);dialog.close()">${motion ? "Pause" : "Enable"} animations</button>`,
   );
+}
+function setMotion(enabled) {
+  motion = enabled;
+  document.body.classList.toggle("still", !motion);
+  document.getAnimations().forEach((animation) => {
+    if (motion && animation.playState === "paused") animation.play();
+    else if (!motion) animation.pause();
+  });
 }
 function avatar(p) {
   return `<span class="avatar">${avatars[p.avatar]}</span>`;
