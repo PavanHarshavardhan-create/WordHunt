@@ -215,6 +215,7 @@ function render() {
     if (page === "Rankboard") ranking();
   }
   window.scrollTo(0, 0);
+  if ($("#worlds")) focusLevel(false);
   animate($("#screen"), [{ opacity: 0.25 }, { opacity: 1 }]);
   all(".reveal").forEach((el) => observer.observe(el));
 }
@@ -246,30 +247,6 @@ function size() {
 }
 function difficulty() {
   return select("Difficulty", grades, grade, "grade=this.value;render()");
-}
-function journey() {
-  const completed = Object.keys(state.records).filter((k) =>
-    k.startsWith("s-" + n + "-"),
-  ).length;
-  return (
-    heading(
-      "Solo journey",
-      "Clear ten chapters. Each ends with a hard definition puzzle and unlocks the next theme.",
-    ) +
-    `<div class="row">${size()}<button onclick="$('#current').scrollIntoView({block:'center',behavior:motion?'smooth':'instant'})">${completed} / 100 cleared · Jump to current</button></div>` +
-    topics
-      .map(
-        (t, i) =>
-          `<section class="panel chapter reveal" style="--c:${colors[i % 4]}"><h2>${themes[i]} ${t}</h2><small>1–4 Easy · 5–9 Medium · 10 Hard</small><div class="trail">${Array.from(
-            { length: 10 },
-            (_, j) => {
-              const num = i * 10 + j + 1;
-              return `<button ${num === Math.min(completed + 1, 100) ? 'id="current"' : ""} ${num > completed + 1 ? "disabled" : ""} onclick="api('solo',{n,number:${num}})">${num}${num <= completed ? " ✓" : j === 9 ? " ★" : ""}</button>`;
-            },
-          ).join("")}</div></section>`,
-      )
-      .join("")
-  );
 }
 function targetCount(size, d) {
   return (caps[size] * (2 + grades.indexOf(d))) / 4;

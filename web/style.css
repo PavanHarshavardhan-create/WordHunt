@@ -131,8 +131,7 @@ nav button:hover,
   color: white;
 }
 nav button.active,
-.primary,
-#current {
+.primary {
   background: var(--accent);
   border-color: transparent;
   color: #151518;
@@ -384,7 +383,6 @@ em:after {
   overflow-wrap: anywhere;
 }
 .panel + .panel,
-.chapter,
 .rank {
   margin-top: 20px;
 }
@@ -423,34 +421,6 @@ select {
 }
 .wide {
   grid-column: 1/-1;
-}
-.trail {
-  display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  gap: 8px;
-  margin-top: 25px;
-  position: relative;
-}
-.trail:before {
-  content: "";
-  position: absolute;
-  inset: 50% 3%;
-  border-top: 2px dashed var(--c);
-}
-.trail button {
-  border-radius: 50px;
-  position: relative;
-  padding: 14px 2px;
-}
-.trail button:not(:disabled) {
-  border-color: var(--c);
-}
-.chapter {
-  background: linear-gradient(
-    110deg,
-    color-mix(in srgb, var(--c) 12%, #131317),
-    #171719
-  );
 }
 progress {
   display: block;
@@ -676,12 +646,6 @@ dialog::backdrop {
   .hero p {
     font-size: 0.96rem;
   }
-  .trail {
-    grid-template-columns: repeat(5, 1fr);
-  }
-  .trail:before {
-    display: none;
-  }
 }
 @media (max-width: 960px) {
   aside {
@@ -774,12 +738,6 @@ dialog::backdrop {
   }
   .panel {
     padding: 18px;
-  }
-  .trail {
-    gap: 4px;
-  }
-  .trail button {
-    font-size: 0.84rem;
   }
   h2 {
     font-size: 1.3rem;

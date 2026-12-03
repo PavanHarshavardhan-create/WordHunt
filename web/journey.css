@@ -1,0 +1,338 @@
+.map-tools {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #0d0d0f;
+  padding: 14px 0;
+}
+.map-tools label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.map-tools select,
+.map-tools button {
+  padding: 9px 12px;
+}
+.map-total {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.map-total .icon,
+.world-score .icon {
+  fill: #ffd655;
+  color: #9a561d;
+}
+.world {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(630px, calc(100svh - 182px), 800px);
+  border-radius: 28px;
+  margin-bottom: 18px;
+  scroll-margin-top: 80px;
+  --disc: clamp(58px, 5.2vw, 74px);
+}
+.world::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: center / 100% 100% url(candy.webp);
+  filter: hue-rotate(var(--hue));
+}
+.world:nth-child(even)::before {
+  transform: scaleX(-1);
+}
+.world-sign,
+.world-score {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  text-align: center;
+  color: #65305c;
+  background: linear-gradient(#fffefa, #ffefd2);
+  border: 3px solid white;
+  box-shadow:
+    0 4px #e5a96b,
+    0 9px 15px #571c5b42;
+  border-radius: 50px;
+  white-space: nowrap;
+}
+.world-sign {
+  top: 5%;
+  padding: 14px 36px 7px;
+  min-width: 214px;
+}
+.world-sign h2 {
+  margin: 0;
+  font: 750 clamp(23px, 2.3vw, 36px) Fraunces;
+  letter-spacing: -0.04em;
+}
+.world-sign small {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50% -60%;
+  background: linear-gradient(#da3983, #ac195e);
+  color: #fff;
+  font-weight: 800;
+  padding: 3px 18px;
+  border: 2px solid white;
+  border-radius: 22px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.world-score {
+  bottom: 3%;
+  font-size: 0.88rem;
+  font-weight: 750;
+  padding: 5px 14px;
+  border-width: 2px;
+}
+.world-score span {
+  margin: 0 6px;
+}
+.route {
+  position: absolute;
+  inset: 0 14%;
+}
+.road {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  filter: drop-shadow(0 4px 2px #69422042);
+}
+.road path {
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+.edge {
+  stroke: #d8915c;
+  stroke-width: 24px;
+}
+.icing {
+  stroke: #fff1bf;
+  stroke-width: 21px;
+}
+.dashes {
+  stroke: #eb9758;
+  stroke-width: 5px;
+  stroke-dasharray: 9 13;
+}
+.active-world .dashes {
+  animation: march 2.6s linear infinite;
+}
+@keyframes march {
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+.stop,
+.stop:disabled {
+  --light: #a8c1ef;
+  --base: #5d76ae;
+  --shade: #364679;
+  position: absolute;
+  translate: -50% -50%;
+  width: var(--disc);
+  height: calc(var(--disc) * 0.91);
+  padding: 0;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background:
+    radial-gradient(ellipse 78% 44% at 50% 6%, #ffffffce, transparent 95%),
+    linear-gradient(var(--light), var(--base) 47%, var(--shade));
+  color: white;
+  font: 900 calc(var(--disc) * 0.37) DM;
+  text-shadow:
+    0 2px 1px var(--shade),
+    0 0 4px var(--shade);
+  box-shadow:
+    inset 0 -4px 3px #ffffff54,
+    0 5px var(--shade),
+    0 10px 7px #3f275960;
+  scroll-margin-top: 185px;
+}
+.stop.cleared {
+  --light: #4be3da;
+  --base: #078979;
+  --shade: #005e61;
+}
+.stop.finale {
+  --light: #d99dff;
+  --base: #924bcc;
+  --shade: #55258e;
+}
+.stop#current:not(.cleared) {
+  --light: #ff9aca;
+  --base: #ec237a;
+  --shade: #a00d56;
+}
+.stop#current {
+  outline: 5px solid #ffeb87;
+  z-index: 1;
+}
+.stop:hover:not(:disabled),
+.stop:focus-visible {
+  transform: scale(1.1);
+  border-color: #fff;
+}
+.stop:focus-visible,
+.stop#current:focus-visible {
+  outline: 4px solid #38174e;
+  outline-offset: 6px;
+}
+.stop-badge,
+.map-pin,
+.map-crown {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  text-shadow: none;
+}
+.stop-badge {
+  right: -6px;
+  bottom: -6px;
+  width: 25px;
+  height: 25px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: var(--shade);
+}
+.stop-badge .icon {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.4;
+}
+.cleared .stop-badge .icon,
+.map-crown .icon {
+  fill: #ffda47;
+  color: #ffa727;
+}
+.map-pin {
+  bottom: calc(100% + 12px);
+  left: 50%;
+  translate: -50% 0;
+  width: 43px;
+  height: 43px;
+  background: #fff;
+  border-radius: 50%;
+  font-size: 29px;
+  filter: drop-shadow(0 3px 2px #65305c55);
+  animation: pin 1.6s infinite ease-in-out;
+}
+.map-pin::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  border: 8px solid transparent;
+  border-top-color: white;
+  border-bottom: none;
+}
+@keyframes pin {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.map-crown {
+  right: -11px;
+  top: -16px;
+  transform: rotate(25deg);
+  filter: drop-shadow(0 2px 1px #80410c);
+}
+.map-crown .icon {
+  width: 31px;
+  height: 31px;
+}
+@media (max-width: 1150px) {
+  .map-tools label {
+    display: grid;
+    gap: 2px;
+  }
+  .map-tools {
+    align-items: end;
+    gap: 12px;
+  }
+  .map-total {
+    padding-bottom: 10px;
+  }
+  .world {
+    scroll-margin-top: 106px;
+  }
+}
+@media (max-width: 740px) {
+  .map-tools {
+    display: grid;
+    grid-template-columns: 1fr 1.45fr;
+    gap: 8px;
+    padding: 8px 0;
+  }
+  .map-tools select,
+  .map-tools button {
+    padding: 6px 8px;
+    width: 100%;
+  }
+  .map-total {
+    margin: auto;
+    padding: 0;
+  }
+  .map-total span {
+    display: none;
+  }
+  .world {
+    height: 660px;
+    --disc: 54px;
+    scroll-margin-top: 135px;
+    border-radius: 20px;
+  }
+  .world::before {
+    background-image: url(candy-tall.webp);
+  }
+  .route {
+    inset: 0 4%;
+  }
+  .world-sign {
+    padding: 14px 15px 6px;
+    min-width: 160px;
+  }
+  .world-sign h2 {
+    font-size: 22px;
+  }
+  .world-score {
+    padding-inline: 8px;
+  }
+  .map-pin {
+    width: 34px;
+    height: 34px;
+    font-size: 23px;
+  }
+  .stop-badge {
+    width: 21px;
+    height: 21px;
+  }
+  .edge {
+    stroke-width: 18px;
+  }
+  .icing {
+    stroke-width: 15px;
+  }
+  .dashes {
+    stroke-width: 4px;
+  }
+}
+@media (max-width: 360px) {
+  .world {
+    --disc: 46px;
+  }
+  .route {
+    inset: 0;
+  }
+  .world-sign h2 {
+    font-size: 19px;
+  }
+}

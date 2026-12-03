@@ -48,7 +48,8 @@ The browser draws the interface. Python owns the rules and clock. SQLite stores 
 
 | File or component | Responsibility |
 | --- | --- |
-| `web/index.html` | Loads the page shell, stylesheet and three local scripts in order. |
+| `web/index.html` | Loads the page shell, local stylesheets and scripts in order. |
+| `web/journey.js`, `web/journey.css` | Draw the solo world map and position level buttons on a curved SVG road. |
 | `web/app.js` | Navigation, input, game display, polling, graph filters, activity squares, animation and optional sound. |
 | `web/style.css` | Dark layout, responsive grids, page palettes, focus outlines, hover effects and keyframes. |
 | `web/art.js`, `web/mark.svg` | Original word tiles, stars, orbit, mode illustrations and logo, drawn as scalable vector shapes. |
@@ -68,6 +69,8 @@ There is no frontend framework or third-party Python runtime package. The browse
 - **Development only.** Python unittest checks the rules. Playwright Core 1.65.2 drives installed Microsoft Edge through Node.js. Black and Prettier format source code. Players need none of these development downloads.
 
 ### Animation decisions
+
+Solo journey uses two original AI-generated candy landscapes, compressed to local WebP files for wide and narrow screens. Each world changes the palette and alternate worlds mirror the layout. The SVG road and HTML buttons use the same percentage coordinates so the stops stay on the curve when the window resizes. CSS animates the road markings and the player's avatar. A star marks a cleared level, a lock marks a future level and a crown marks the hard finale. The World selector previews any chapter. The Level button scrolls back to the current stop. Unlocks still come from server records for the chosen board size. There is no additional runtime library.
 
 CSS transitions lift cards and tilt their illustrations on hover. Keyframes float the letter tiles, pulse stars, open dialogs and highlight the chapter portal. An IntersectionObserver watches newly visible cards and sections. Each reveal runs once per render using the Web Animations API. The same API shakes the board after an invalid submission and moves short-lived confetti on success. SVG lines connect selected cells. Web Audio oscillators generate short notes without audio files.
 

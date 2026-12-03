@@ -1,4 +1,5 @@
 const { chromium } = require("playwright-core");
+const assert = require("node:assert/strict");
 (async () => {
   const browser = await chromium.launch({ channel: "msedge" });
   try {
@@ -20,7 +21,26 @@ const { chromium } = require("playwright-core");
     }
     const click = (p, text) =>
       p.getByRole("button", { name: text, exact: true }).click();
-    await a.locator(".mode").first().click();
+    for (const p of [a, b]) {
+      await p.locator(".mode").first().click();
+      assert.equal(await p.locator(".stop").count(), 100);
+      assert.equal(await p.locator(".stop:disabled").count(), 99);
+      assert.equal(await p.locator(".finale").count(), 10);
+      await p.waitForTimeout(500);
+      await p.screenshot({
+        path: p === a ? "tmp/map.png" : "tmp/map-phone.png",
+        animations: "disabled",
+      });
+      await p.selectOption("#world-select", { index: 9 });
+      await p.waitForFunction(
+        () =>
+          document.querySelector("#world-9").getBoundingClientRect().top < 200,
+      );
+      await p.locator(".map-tools button").click();
+      await p.waitForFunction(() => window.scrollY < 5);
+    }
+    await click(b, "Menu");
+    await click(b, "Dashboard");
     await a.click("#current");
     await a.waitForSelector(".board");
     for (let k = 0; k < 2; k++) {
@@ -44,6 +64,16 @@ const { chromium } = require("playwright-core");
     }
     await click(a, "Back to Solo journey");
     await a.waitForSelector("#current");
+    assert.match(
+      await a.locator("#current").getAttribute("aria-label"),
+      /^Level 2 /,
+    );
+    assert.equal(await a.locator(".cleared").count(), 1);
+    await a.locator(".map-tools select").first().selectOption("6 × 6");
+    assert.match(
+      await a.locator("#current").getAttribute("aria-label"),
+      /^Level 1 /,
+    );
     await a.reload();
     await a.waitForFunction(() => me?.level === 1);
     await click(a, "Tasks");
