@@ -1,0 +1,98 @@
+const { chromium } = require("playwright-core");
+(async () => {
+  const browser = await chromium.launch({ channel: "msedge" });
+  try {
+    const a = await browser.newPage({ viewport: { width: 1440, height: 940 } }),
+      b = await browser.newPage({
+        viewport: { width: 390, height: 844 },
+        hasTouch: true,
+      });
+    for (const p of [a, b]) {
+      p.setDefaultTimeout(30000);
+      p.on("pageerror", (err) => console.error(err.message));
+      p.on("console", (msg) => {
+        if (msg.type() === "error") console.error(msg.text());
+      });
+      await p.goto("http://127.0.0.1:8134");
+      await p.waitForSelector(".mode");
+      await p.waitForTimeout(650);
+      await p.screenshot({ path: p === a ? "tmp/home.png" : "tmp/mobile.png" });
+    }
+    const click = (p, text) =>
+      p.getByRole("button", { name: text, exact: true }).click();
+    await a.locator(".mode").first().click();
+    await a.click("#current");
+    await a.waitForSelector(".board");
+    for (let k = 0; k < 2; k++) {
+      await click(a, "Hint");
+      await a.waitForFunction(() => state.hint);
+      const route = await a.evaluate(() => state.hint);
+      for (let j = 0; j < route.length; j++) {
+        const tile = a.locator('[data-cell="' + route[j] + '"]');
+        if (k === 0) {
+          const { x, y, width } = await tile.boundingBox();
+          await a.mouse.move(x + width / 2, y + width / 2);
+          if (!j) await a.mouse.down();
+        } else {
+          await tile.focus();
+          await a.keyboard.press("Space");
+        }
+      }
+      if (k === 0) await a.mouse.up();
+      else await a.keyboard.press("Enter");
+      await a.waitForFunction((num) => state.game.words.length === num, k + 1);
+    }
+    await click(a, "Back to Solo journey");
+    await a.waitForSelector("#current");
+    await a.reload();
+    await a.waitForFunction(() => me?.level === 1);
+    await click(a, "Tasks");
+    await a.locator("select").first().selectOption("9 × 9");
+    await a.locator(".task").first().click();
+    await a.waitForSelector('[data-cell="80"]');
+    await click(a, "Leave");
+    await click(a, "Leave game");
+    await a.waitForSelector(".task");
+    await b.locator(".mode").nth(3).tap();
+    await b.locator("select").first().selectOption("9 × 9");
+    await click(b, "Start hunt");
+    await b.waitForSelector(".board");
+    await click(b, "Hint");
+    await b.waitForFunction(() => state.hint);
+    for (const i of await b.evaluate(() => state.hint))
+      await b.locator('[data-cell="' + i + '"]').tap();
+    await click(b, "Submit");
+    await b.waitForFunction(() => state.game.words.length === 1);
+    await b.screenshot({ path: "tmp/board.png" });
+    await click(b, "Leave");
+    await click(b, "Leave game");
+    await b.waitForSelector("#count");
+    for (const p of [a, b]) {
+      if (p === b) await click(p, "Menu");
+      await click(p, "Friends");
+      await p.fill("#search", await (p === a ? b : a).evaluate(() => me.id));
+      await p.locator("#people button").click();
+      await p.getByText("Open profile").click();
+    }
+    await a.fill("#chat", "Ready?");
+    await click(a, "Send");
+    await b.getByText(/Ready\?/).waitFor();
+    await click(a, "Challenge to duel");
+    await click(b, "Accept duel");
+    for (const p of [a, b]) await p.waitForSelector(".board");
+    await click(a, "Leave");
+    await click(a, "Leave game");
+    await b.getByText("Duel won!").waitFor();
+    await click(a, "Rankboard");
+    await a.waitForSelector(".rank");
+    await a.click(".user");
+    await a.fill("[name=name]", "Ava");
+    await click(a, "Save profile");
+    await a.waitForFunction(() => me.name === "Ava");
+    console.log(
+      "PASS desktop + mobile, keyboard, drag, touch, reload, tasks, chat, duel, rank, profile",
+    );
+  } finally {
+    await browser.close();
+  }
+})();

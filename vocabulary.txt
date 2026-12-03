@@ -1,0 +1,139 @@
+Everyday
+cup A small vessel used for drinking.
+key A shaped tool that opens a lock.
+sun The star that lights Earth.
+pen An instrument that writes with ink.
+book Bound pages meant to be read.
+lamp A device that gives light.
+rain Drops of water falling from clouds.
+door A movable barrier across an entrance.
+clock An instrument for measuring time.
+bread Food baked from dough.
+chair A seat for one person.
+glass A hard material often used in windows.
+
+Community
+law A rule enforced by a government.
+tax Money collected to pay for public services.
+aid Help given to people in need.
+job Work done for pay.
+vote A choice recorded in an election.
+town A settlement usually smaller than a city.
+jury People chosen to decide facts in a trial.
+duty A responsibility someone must fulfil.
+mayor The head of a city government.
+trade The exchange of goods or services.
+court A place where legal cases are heard.
+peace A state free from war.
+
+Animals
+owl A bird of prey often active at night.
+ant A social insect that lives in colonies.
+bee An insect that often carries pollen between flowers.
+emu A large flightless Australian bird.
+frog An amphibian that starts life as a tadpole.
+crab A shell-covered animal with pincers.
+moth A scaled-wing insect related to butterflies.
+hawk A hunting bird with keen eyesight.
+snake A long legless reptile.
+shark A fish with a skeleton of cartilage.
+snail A soft-bodied animal with a coiled shell.
+gecko A lizard often able to climb smooth walls.
+
+Mammals
+cat A small domesticated feline.
+bat A mammal capable of powered flight.
+fox A wild relative of the dog with a bushy tail.
+elk A large member of the deer family.
+wolf A wild canine that often hunts in packs.
+bear A large mammal with powerful forelimbs.
+mole A burrowing mammal with strong front feet.
+lynx A wild cat with tufted ears.
+tiger A large striped Asian cat.
+whale A marine mammal that breathes air.
+otter A swimming mammal with dense fur.
+zebra An African horse relative with stripes.
+
+Earth
+bay Water partly surrounded by land.
+ash Fine fragments expelled by a volcano.
+bog Wet ground where peat accumulates.
+ore Rock containing a valuable mineral.
+dune A ridge of windblown sand.
+reef A ridge of rock or coral near the sea surface.
+lava Molten rock at the surface.
+tide The regular rise and fall of sea level.
+delta Sediment deposited where a river enters another body of water.
+fault A fracture where rocks have moved past each other.
+plate A moving section of Earth's rigid outer layer.
+crust The outermost rocky layer of Earth.
+
+Maths
+sum The result of addition.
+arc A portion of a curve.
+set A collection of distinct objects.
+odd Describes an integer not divisible by two.
+mean The sum of values divided by their count.
+mode A value occurring most often.
+area The size of a surface in square units.
+axis A reference line for coordinates.
+prime An integer above one with exactly two positive divisors.
+ratio A comparison by division.
+slope Change in height divided by horizontal change.
+angle The opening between rays with a common endpoint.
+
+Physics
+ray A line showing the direction light travels.
+ohm The SI unit of electrical resistance.
+watt The SI unit of power.
+volt The SI unit of electric potential difference.
+mass A measure of resistance to acceleration.
+wave A disturbance that can transfer energy.
+heat Energy transferred because of a temperature difference.
+work Energy transferred by a force through displacement.
+force A push or pull that can change motion.
+speed Distance travelled per unit time.
+joule The SI unit of energy.
+field A quantity defined at each point in space.
+
+Chemistry
+ion An atom or group with a net electric charge.
+gas A state of matter that fills its container.
+tin A metallic element with symbol Sn.
+gel A network that traps liquid.
+atom The smallest unit retaining an element's chemical identity.
+acid A substance that can donate a proton.
+base A substance that can accept a proton.
+bond An attraction holding atoms together.
+alloy A mixture containing a metal and another element.
+oxide A compound of oxygen with another element.
+molar Relating to an amount measured in moles.
+inert Unlikely to react chemically under given conditions.
+
+Games
+die A numbered object rolled to generate chance.
+win To achieve victory under the rules.
+tie A result with equal scores.
+tag A chasing game where a touch changes roles.
+pawn A chess piece that captures diagonally.
+rook A chess piece that moves along rows and columns.
+turn A player's opportunity to act.
+team Players working toward a shared goal.
+chess A strategy game where checkmate wins.
+quest A mission with a defined goal.
+score A count of points earned.
+level A stage of a game.
+
+Prompt engineering
+ask State the question you want answered.
+ban Explicitly exclude an unwanted element.
+cue A signal guiding the expected response.
+act Take on a specified perspective.
+role A perspective assigned to the model.
+tone The emotional style of an answer.
+goal The outcome a request should achieve.
+rule A constraint the response must follow.
+input Material supplied to a model.
+quote Reproduce exact wording from a source.
+check Verify a response against criteria.
+token A unit of text processed by a model.
