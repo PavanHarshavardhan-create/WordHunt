@@ -1,6 +1,6 @@
 # WordHunt
 
-A four-week Python project for 4 × 4 word puzzles. **Week 2** adds board search, scoring, an offline menu and numbered word paths. Board generation is planned for Week 3.
+An offline Python project for 4 × 4 word puzzles. **Week 3** adds random board generation to the solver, scoring and numbered word paths.
 
 [Final PRD](<PRD WordHunt — 4x4 Word Hunt Solver & Board Generator.md>) · [Mentor PDF](<PRD WordHunt — 4x4 Word Hunt Solver & Board Generator.pdf>)
 
@@ -15,6 +15,32 @@ python -m unittest -v
 ```
 
 The first command opens the menu with the four-word demo dictionary. The second starts with ENABLE1. Quit with **0** before running the next command. The third runs the tests. On Windows, you can also use `py`.
+
+## Week 3 walkthrough
+
+Run `python main.py`, choose **4 · Generate a board** and enter **20**. Use ENABLE1 for this example. If the menu shows the four-word demo, choose **3**, then **1**, to switch to ENABLE1 first.
+
+### How the generator works
+
+1. **Validate the target.** N is the minimum number of distinct words. Enter a whole number from 1 to the active dictionary's cleaned word count. Blank, zero, negative, fractional, nonnumeric and oversized entries trigger another prompt before any board is drawn. Type **M** to return to the menu.
+2. **Draw a candidate.** In [generator.py](generator.py), `random_board()` chooses 16 letters independently with equal chances for A through Z. A letter can appear more than once.
+3. **Solve and count.** Use the existing trie and `solve_board()`. Each key in `matches` is one spelling, so two paths for CAT contribute just one word.
+4. **Accept or retry.** If `len(matches) >= target`, return the board, all matches and the current attempt number. Otherwise draw another board. One live run with N = 20 found 58 words on attempt 1. Results vary.
+5. **Inspect the result.** The menu shows the target, attempts, dictionary, grid, scores and longest words. Type a listed word to see its path, or press Enter to return to the menu.
+
+The loop uses `range(1, max_attempts + 1)`. Python excludes the upper bound, so a limit of 500 checks boards 1 through 500. After 500 misses the menu displays **No matching board found in 500 attempts**. Try a lower N, retry or type **M**. Reaching the limit does not prove that no suitable board exists.
+
+### Test without relying on luck
+
+Run `python -m unittest tests.test_generator tests.test_menu -v`. The tests replace the random draw with known boards while keeping the real solver. For the four-word dictionary and N = 2, an all-X board scores zero and the PRD board contains CAT and CATS.
+
+| Candidate sequence | Limit | Expected outcome |
+| --- | ---: | --- |
+| PRD board, all X | 2 | Accept on attempt 1. Skip the second draw. |
+| All X, PRD board | 2 | Accept on attempt 2. |
+| All X twice | 2 | Show the limit message and offer another target. |
+| 499 misses, PRD board | 500 | Accept on attempt 500. |
+| 500 misses, PRD board next | 500 | Stop without drawing board 501. |
 
 ## Week 2 walkthrough
 

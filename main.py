@@ -1,8 +1,9 @@
-"""Solve WordHunt boards offline or trace a word through the dictionary."""
+"""Solve or generate WordHunt boards offline, or trace a dictionary word."""
 
 import argparse
 from pathlib import Path
 
+from generator import MAX_ATTEMPTS, generate_board, parse_target
 from scoring import score_words
 from solver import BOARD_SIZE, neighbours, parse_board, solve_board
 from trie import build_trie, find_node
@@ -78,6 +79,31 @@ def choose_dictionary():
     return None
 
 
+def generate_from_menu(root, dictionary_size, label):
+    print(f"Find at least N different words in up to {MAX_ATTEMPTS} attempts.")
+    while True:
+        text = input(f"Minimum words N (1-{dictionary_size}, M for menu): ")
+        if text.strip().lower() == "m":
+            return
+        try:
+            target = parse_target(text, dictionary_size)
+        except ValueError as error:
+            print(error)
+            continue
+
+        result = generate_board(root, target, dictionary_size, MAX_ATTEMPTS)
+        if result is None:
+            print(f"No matching board found in {MAX_ATTEMPTS} attempts")
+            print("Try a lower target or M for the menu." if target > 1
+                  else "Try again or enter M for the menu.")
+            continue
+
+        board, matches, attempts = result
+        print(f"Target N: {target} | Attempts: {attempts}")
+        show_results(board, matches, label)
+        return
+
+
 def run_menu(path):
     root = None
     label = "None selected"
@@ -97,15 +123,19 @@ def run_menu(path):
         print("1. Solve my board")
         print("2. Solve the PRD example board with the current dictionary")
         print("3. Change dictionary")
+        print("4. Generate a board")
         print("0. Quit")
-        choice = input("Choose 1, 2, 3 or 0: ").strip()
+        choice = input("Choose 1, 2, 3, 4 or 0: ").strip()
         if choice == "0":
             return
         if choice == "3":
             path = choose_dictionary()
-        elif choice in ("1", "2"):
+        elif choice in ("1", "2", "4"):
             if root is None:
                 print("Choose 3 to load a dictionary first.")
+                continue
+            if choice == "4":
+                generate_from_menu(root, counts["accepted"], label)
                 continue
             try:
                 board = read_board() if choice == "1" else parse_board(EXAMPLE)
