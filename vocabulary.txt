@@ -27,687 +27,688 @@ court A place where legal cases are heard.
 peace A state without war or serious conflict.
 
 Animals
-owl A term related to animals.
-ant A term related to animals.
-bee A term related to animals.
-emu A term related to animals.
-frog A term related to animals.
-crab A term related to animals.
-moth A term related to animals.
-hawk A term related to animals.
-snake A term related to animals.
-shark A term related to animals.
-snail A term related to animals.
-gecko A term related to animals.
+owl A night-hunting bird with large forward-facing eyes.
+ant A small social insect that lives in colonies.
+bee A flying insect that pollinates flowers and may make honey.
+emu A large flightless bird native to Australia.
+frog A jumping amphibian that usually has smooth, moist skin.
+crab A sideways-walking crustacean with a hard shell and claws.
+moth A winged insect often active after dark.
+hawk A bird of prey with keen eyesight and hooked claws.
+snake A long, legless reptile that moves by slithering.
+shark A large fish with gills and rows of replaceable teeth.
+snail A slow-moving mollusk that often carries a spiral shell.
+gecko A small climbing lizard with gripping toe pads.
 
 Mammals
-cat A term related to mammals.
-bat A term related to mammals.
-fox A term related to mammals.
-elk A term related to mammals.
-wolf A term related to mammals.
-bear A term related to mammals.
-mole A term related to mammals.
-lynx A term related to mammals.
-tiger A term related to mammals.
-whale A term related to mammals.
-otter A term related to mammals.
-zebra A term related to mammals.
+cat A small domesticated feline often kept as a companion.
+bat A flying mammal that navigates many dark spaces by echo.
+fox A wild canine known for a bushy tail and sharp muzzle.
+elk A large deer with broad antlers, especially common in North America.
+wolf A wild canine that often hunts in a pack.
+bear A powerful mammal with a heavy body and thick fur.
+mole A burrowing mammal with strong digging forepaws.
+lynx A wild cat with tufted ears and a short tail.
+tiger A large striped cat that hunts alone.
+whale A huge marine mammal that breathes air through a blowhole.
+otter A playful semiaquatic mammal with dense waterproof fur.
+zebra An African grazing animal marked with black-and-white stripes.
 
 Earth
-bay A term related to earth.
-ash A term related to earth.
-bog A term related to earth.
-ore A term related to earth.
-dune A term related to earth.
-reef A term related to earth.
-lava A term related to earth.
-tide A term related to earth.
-delta A term related to earth.
-fault A term related to earth.
-plate A term related to earth.
-crust A term related to earth.
+bay A broad inlet of the sea partly enclosed by land.
+ash Fine powder left after something burns.
+bog Waterlogged ground where peat and moss can form.
+ore Rock that contains useful minerals or metals.
+dune A hill or ridge of sand shaped by wind.
+reef A ridge of rock or coral near the sea surface.
+lava Molten rock that flows out of a volcano.
+tide The regular rise and fall of the sea.
+delta Land formed where a river deposits sediment at its mouth.
+fault A fracture in Earth's crust where rocks can move.
+plate A large moving slab of Earth's outer rocky layer.
+crust Earth's thin, solid outer layer.
 
 Maths
-sum A term related to maths.
-arc A term related to maths.
-set A term related to maths.
-odd A term related to maths.
-mean A term related to maths.
-mode A term related to maths.
-area A term related to maths.
-axis A term related to maths.
-prime A term related to maths.
-ratio A term related to maths.
-slope A term related to maths.
-angle A term related to maths.
+sum The result of adding two or more numbers.
+arc A curved part of the edge of a circle.
+set A collection of distinct objects or values.
+odd A whole number that is not divisible by two.
+mean The arithmetic average found by dividing a total by its count.
+mode The value that appears most often in a data set.
+area The amount of flat surface inside a shape.
+axis A reference line used to locate points on a graph.
+prime A whole number greater than one with exactly two factors.
+ratio A comparison of two quantities by division.
+slope A measure of how steep a line is.
+angle The amount of turn between two rays meeting at a point.
 
 Physics
-ray A term related to physics.
-ohm A term related to physics.
-watt A term related to physics.
-volt A term related to physics.
-mass A term related to physics.
-wave A term related to physics.
-heat A term related to physics.
-work A term related to physics.
-force A term related to physics.
-speed A term related to physics.
-joule A term related to physics.
-field A term related to physics.
+ray A straight path along which light or another form of energy travels.
+ohm The unit used to measure electrical resistance.
+watt The unit used to measure power.
+volt The unit used to measure electric potential difference.
+mass The amount of matter in an object.
+wave A traveling disturbance that carries energy.
+heat Energy transferred because of a temperature difference.
+work Energy transferred when a force moves an object.
+force A push or pull that can change an object's motion.
+speed The distance traveled per unit of time.
+joule The standard unit of energy and work.
+field A region where an object can feel a force.
 
 Chemistry
-ion A term related to chemistry.
-gas A term related to chemistry.
-tin A term related to chemistry.
-gel A term related to chemistry.
-atom A term related to chemistry.
-acid A term related to chemistry.
-base A term related to chemistry.
-bond A term related to chemistry.
-alloy A term related to chemistry.
-oxide A term related to chemistry.
-molar A term related to chemistry.
-inert A term related to chemistry.
+ion An atom or molecule with an electric charge.
+gas A state of matter that expands to fill its container.
+tin A soft, silvery metal with the chemical symbol Sn.
+gel A soft material that holds liquid within a jelly-like structure.
+atom The smallest unit of an element that retains its identity.
+acid A substance that donates hydrogen ions in a solution.
+base A substance that can accept hydrogen ions or release hydroxide ions.
+bond An attraction that holds atoms together in a molecule.
+alloy A mixture of a metal with other elements.
+oxide A compound containing oxygen and another element.
+molar Describing a concentration measured in moles per litre.
+inert Chemically unreactive under ordinary conditions.
 
 Games
-die A term related to games.
-win A term related to games.
-tie A term related to games.
-tag A term related to games.
-pawn A term related to games.
-rook A term related to games.
-turn A term related to games.
-team A term related to games.
-chess A term related to games.
-quest A term related to games.
-score A term related to games.
-level A term related to games.
+die A small numbered cube rolled to determine a move or result.
+win A successful result in a contest or game.
+tie A result in which opponents finish with equal scores.
+tag A chasing game where a player tries to touch another.
+pawn The smallest and most numerous piece in chess.
+rook A chess piece that moves horizontally or vertically.
+turn A player's allotted chance to act in a game.
+team A group of players working toward the same result.
+chess A board game in which two sides try to trap the king.
+quest A task or journey undertaken as part of a game.
+score The points earned by a player or side.
+level A stage of a game with its own challenge.
 
 Prompt engineering
-ask A term related to prompt engineering.
-ban A term related to prompt engineering.
-cue A term related to prompt engineering.
-act A term related to prompt engineering.
-role A term related to prompt engineering.
-tone A term related to prompt engineering.
-goal A term related to prompt engineering.
-rule A term related to prompt engineering.
-input A term related to prompt engineering.
-quote A term related to prompt engineering.
-check A term related to prompt engineering.
-token A term related to prompt engineering.
+ask A direct request that tells a model what information is wanted.
+ban An instruction that excludes an unwanted output or behavior.
+cue A hint that guides a model toward a particular response.
+act A requested task the model should perform.
+role A perspective or expertise assigned to a model.
+tone The style or mood requested for the response.
+goal The result a prompt is intended to achieve.
+rule A constraint that the response must follow.
+input The text or data supplied to a model.
+quote Exact source wording that should be reproduced or discussed.
+check A requested review for accuracy or completeness.
+token A small unit of text processed by a language model.
 
 Space
-sun A term related to space.
-sky A term related to space.
-orb A term related to space.
-sat A term related to space.
-moon A term related to space.
-mars A term related to space.
-star A term related to space.
-rock A term related to space.
-solar A term related to space.
-lunar A term related to space.
-aster A term related to space.
-novae A term related to space.
+sun The star at the center of our solar system.
+sky The region of space visible above Earth's surface.
+orb A rounded celestial body or sphere.
+sat A shortened puzzle form of an artificial satellite orbiting a planet.
+moon A natural body that orbits a planet.
+mars The reddish planet fourth from the Sun.
+star A hot, glowing ball of gas that produces its own light.
+rock A solid piece of natural mineral matter found on a planet.
+solar Relating to the Sun or energy from its light.
+lunar Relating to Earth's natural satellite.
+aster A shortened puzzle form for a small rocky body orbiting the Sun.
+novae Plural of nova: stars that suddenly become much brighter.
 
 Biology
-cel A term related to biology.
-gen A term related to biology.
-dna A term related to biology.
-rna A term related to biology.
-atom A term related to biology.
-enzm A term related to biology.
-orga A term related to biology.
-tisu A term related to biology.
-codon A term related to biology.
-genom A term related to biology.
-allel A term related to biology.
-trait A term related to biology.
+cel A shortened puzzle form for the basic living unit that makes up organisms.
+gen A shortened puzzle form for a DNA section that helps determine a characteristic.
+dna The molecule that stores inherited instructions in most living things.
+rna A molecule that helps carry out instructions encoded by DNA.
+atom The smallest unit of an element, also found in living matter.
+enzm A shortened puzzle form for a protein that speeds up a biological reaction.
+orga A shortened puzzle form for a body structure made of tissues.
+tisu A shortened puzzle form for a group of similar cells working together.
+codon A three-letter RNA sequence that specifies an amino acid or stop signal.
+genom The complete set of genetic material in an organism.
+allel One of the alternative forms of a gene.
+trait A feature or characteristic of an organism.
 
 Geography
-map A term related to geography.
-pol A term related to geography.
-eas A term related to geography.
-wes A term related to geography.
-nort A term related to geography.
-sout A term related to geography.
-glob A term related to geography.
-rive A term related to geography.
-lake A term related to geography.
-ocean A term related to geography.
-bay A term related to geography.
-gulf A term related to geography.
+map A drawing that represents places and their locations.
+pol A shortened puzzle form for either end of Earth's rotation axis.
+eas A shortened puzzle form for the compass direction where the Sun rises.
+wes A shortened puzzle form for the compass direction opposite east.
+nort A shortened puzzle form for the direction toward the North Pole.
+sout A shortened puzzle form for the direction toward the South Pole.
+glob A spherical model or representation of the Earth.
+rive A shortened puzzle form for a natural watercourse that flows to a sea or lake.
+lake A body of water surrounded by land.
+ocean A vast body of salt water covering much of Earth.
+bay A coastal inlet partly enclosed by land.
+gulf A large inlet of the sea, usually wider than a bay.
 
 History
-war A term related to history.
-pax A term related to history.
-kin A term related to history.
-quee A term related to history.
-realm A term related to history.
-crown A term related to history.
-eras A term related to history.
-ages A term related to history.
-epoch A term related to history.
-reign A term related to history.
-pacts A term related to history.
-feuds A term related to history.
+war An organized armed conflict between groups or nations.
+pax A Latin word used in names for a period of peace.
+kin A person's relatives or family members.
+quee A shortened puzzle form for a female monarch who rules a kingdom.
+realm A kingdom or territory ruled by a sovereign.
+crown A symbolic headpiece worn by a monarch.
+eras Long periods marked by particular historical events or features.
+ages Broad periods in history, such as the Stone Age.
+epoch A distinct span of time in history or geology.
+reign The period during which a monarch rules.
+pacts Formal agreements between nations or groups.
+feuds Long-running disputes between families or factions.
 
 Literature
-pen A term related to literature.
-ink A term related to literature.
-bok A term related to literature.
-pla A term related to literature.
-novel A term related to literature.
-writr A term related to literature.
-plot A term related to literature.
-theme A term related to literature.
-heros A term related to literature.
-scene A term related to literature.
-verse A term related to literature.
-rhyme A term related to literature.
+pen A writing instrument used to put words on a page.
+ink Colored liquid used for writing or printing.
+bok A shortened puzzle form for a bound work of prose or reference.
+pla A shortened puzzle form for a written work performed on stage.
+novel A long fictional prose story.
+writr A shortened puzzle form for a person who creates books or other texts.
+plot The sequence of events that makes up a story.
+theme The central idea or subject explored in a work.
+heros The brave main characters in stories or legends.
+scene A section of a play or story set in one place or time.
+verse A line or passage written in poetry.
+rhyme A repetition of similar ending sounds in words.
 
 Music
-not A term related to music.
-res A term related to music.
-bea A term related to music.
-key A term related to music.
-chor A term related to music.
-scal A term related to music.
-temp A term related to music.
-staf A term related to music.
-clefs A term related to music.
-tones A term related to music.
-pitch A term related to music.
-bar A term related to music.
+not A shortened puzzle form for a written musical symbol with a set duration.
+res A shortened puzzle form for a silent interval in music.
+bea A shortened puzzle form for the steady pulse of a piece of music.
+key The group of notes that forms the tonal center of a piece.
+chor A shortened puzzle form for the repeated section of a song.
+scal A shortened puzzle form for an ordered series of musical notes.
+temp A shortened puzzle form for the speed of a piece of music.
+staf A shortened puzzle form for the set of lines used to write musical notes.
+clefs Symbols at the start of a staff that identify note pitches.
+tones Musical sounds with a particular pitch and quality.
+pitch How high or low a musical note sounds.
+bar A measured group of beats in written music.
 
 Art
-art A term related to art.
-ink A term related to art.
-hue A term related to art.
-oil A term related to art.
-colr A term related to art.
-line A term related to art.
-form A term related to art.
-shap A term related to art.
-brush A term related to art.
-sketc A term related to art.
-canva A term related to art.
-draws A term related to art.
+art Creative work made to express ideas or feelings.
+ink A liquid pigment used for drawing or writing.
+hue The name of a color, such as red or blue.
+oil A type of paint made with pigment suspended in oil.
+colr A shortened puzzle form for the visual quality that distinguishes red from blue.
+line A mark connecting points or outlining a shape.
+form The three-dimensional shape or structure of an artwork.
+shap A shortened puzzle form for an object's outline or external form.
+brush A tool with bristles used to apply paint.
+sketc A shortened puzzle form for a quick, unfinished drawing.
+canva A shortened puzzle form for the strong woven cloth used as a painting surface.
+draws Makes a picture by marking a surface with lines.
 
 Technology
-cod A term related to technology.
-app A term related to technology.
-web A term related to technology.
-net A term related to technology.
-data A term related to technology.
-clou A term related to technology.
-wifi A term related to technology.
-host A term related to technology.
-servr A term related to technology.
-pythn A term related to technology.
-javas A term related to technology.
-htmls A term related to technology.
+cod A shortened puzzle form for instructions written for a computer.
+app A software program designed for a particular task.
+web The linked pages and resources accessed through the Internet.
+net A connected system of computers or other devices.
+data Information stored or processed by a computer.
+clou A shortened puzzle form for remote computing services delivered online.
+wifi Wireless technology that connects devices to a local network.
+host A computer or service that provides data to other devices.
+servr A shortened puzzle form for a computer that provides resources to clients.
+pythn A shortened puzzle form for the beginner-friendly programming language Python.
+javas A shortened puzzle form for the programming language commonly used with web pages.
+htmls A shortened puzzle form for the markup language that structures web pages.
 
 Medicine
-med A term related to medicine.
-doc A term related to medicine.
-aid A term related to medicine.
-nur A term related to medicine.
-pill A term related to medicine.
-dose A term related to medicine.
-care A term related to medicine.
-ward A term related to medicine.
-heart A term related to medicine.
-brain A term related to medicine.
-lungs A term related to medicine.
-blood A term related to medicine.
+med A shortened puzzle form for a medicine or medical treatment.
+doc An informal short name for a doctor.
+aid Help given to someone who is ill or injured.
+nur A shortened puzzle form for a trained caregiver who looks after patients.
+pill A small solid dose of medicine swallowed by a patient.
+dose A measured amount of medicine taken at one time.
+care Treatment and support provided to maintain health.
+ward A hospital room or area for patients.
+heart The organ that pumps blood through the body.
+brain The organ that controls thought, sensation and movement.
+lungs Organs that take oxygen into the body and remove carbon dioxide.
+blood The fluid that carries oxygen and nutrients around the body.
 
 Law
-law A term related to law.
-cort A term related to law.
-judg A term related to law.
-jury A term related to law.
-trial A term related to law.
-case A term related to law.
-proof A term related to law.
-witn A term related to law.
-verdi A term related to law.
-contr A term related to law.
-torts A term related to law.
-brief A term related to law.
+law A system of rules enforced by courts and public authorities.
+cort A shortened puzzle form for a place where legal cases are heard.
+judg A shortened puzzle form for an official who decides cases in court.
+jury A group of people who decide facts in a legal trial.
+trial A formal court proceeding to decide a legal dispute or charge.
+case A legal dispute or prosecution considered by a court.
+proof Evidence that establishes whether a claim is true.
+witn A shortened puzzle form for a person who gives evidence in court.
+verdi A shortened puzzle form for a formal decision about guilt or liability.
+contr A shortened puzzle form for a legally binding agreement.
+torts Civil wrongs that can lead to a legal claim for damages.
+brief A concise written argument submitted to a court.
 
 Business
-biz A term related to business.
-sal A term related to business.
-buy A term related to business.
-sel A term related to business.
-cost A term related to business.
-pric A term related to business.
-trad A term related to business.
-mark A term related to business.
-firm A term related to business.
-capit A term related to business.
-profit A term related to business.
-losses A term related to business.
+biz Informal short form for commercial activity or a company.
+sal A shortened puzzle form for the act of offering goods to customers.
+buy To obtain something by paying money for it.
+sel A shortened puzzle form for transferring goods to a customer for money.
+cost The amount of money needed to produce or purchase something.
+pric A shortened puzzle form for the amount charged for a product or service.
+trad The buying and selling of goods or services between parties.
+mark A symbol or name used to identify a company's goods.
+firm A business organization or company.
+capit Money or assets used to start or operate a business.
+profit Money left after a business pays its costs.
+losses Amounts by which costs exceed income or value declines.
 
 Psychology
-min A term related to psychology.
-fea A term related to psychology.
-joy A term related to psychology.
-ego A term related to psychology.
-dream A term related to psychology.
-sense A term related to psychology.
-focu A term related to psychology.
-habit A term related to psychology.
-trait A term related to psychology.
-moods A term related to psychology.
-anger A term related to psychology.
-fears A term related to psychology.
+min A shortened puzzle form for the mental processes of thought and awareness.
+fea A shortened puzzle form for an unpleasant emotion caused by a perceived threat.
+joy A strong feeling of happiness or delight.
+ego A person's sense of self or identity.
+dream A series of images and experiences during sleep.
+sense A way of perceiving the world, such as sight or hearing.
+focu Concentrated attention directed toward one thing.
+habit A behavior repeated regularly, often without much thought.
+trait A relatively stable quality of a person's character.
+moods Temporary emotional states that affect how someone feels.
+anger A strong feeling of displeasure or hostility.
+fears Feelings of alarm caused by danger or threat.
 
 Economics
-tax A term related to economics.
-debt A term related to economics.
-loan A term related to economics.
-bank A term related to economics.
-cost A term related to economics.
-valu A term related to economics.
-pric A term related to economics.
-trad A term related to economics.
-mark A term related to economics.
-prof A term related to economics.
-risks A term related to economics.
-yield A term related to economics.
+tax A required payment to government that can fund public services.
+debt Money that a person or organization owes.
+loan Money borrowed with an agreement to repay it.
+bank An institution that stores money and lends it to customers.
+cost The resources used to make or obtain a good or service.
+valu A shortened puzzle form for the worth of something in money or usefulness.
+pric The amount a buyer must pay to obtain a good or service.
+trad The exchange of goods and services between buyers and sellers.
+mark A market signal or brand sign used to distinguish a product.
+prof A shortened puzzle form for financial gain after costs are paid.
+risks Chances of losing money or facing an uncertain outcome.
+yield The amount of a product or return produced by an investment.
 
 Philosophy
-tru A term related to philosophy.
-log A term related to philosophy.
-eth A term related to philosophy.
-min A term related to philosophy.
-virt A term related to philosophy.
-duty A term related to philosophy.
-righ A term related to philosophy.
-wron A term related to philosophy.
-goods A term related to philosophy.
-evils A term related to philosophy.
-wisdm A term related to philosophy.
-fairs A term related to philosophy.
+tru A shortened puzzle form for what agrees with reality or the facts.
+log A shortened puzzle form for the study of valid reasoning.
+eth A shortened puzzle form for principles of right and wrong conduct.
+min A shortened puzzle form for the part of a person that thinks and perceives.
+virt A shortened puzzle form for a commendable moral quality.
+duty A moral or legal responsibility to act in a certain way.
+righ A shortened puzzle form for what is just, correct or morally acceptable.
+wron A shortened puzzle form for what is unjust, mistaken or morally unacceptable.
+goods Things considered useful, valuable or morally beneficial.
+evils Actions or conditions considered deeply harmful or immoral.
+wisdm The ability to make sound judgments using knowledge and experience.
+fairs A shortened puzzle form for treating people impartially and justly.
 
 Environment
-air A term related to environment.
-soil A term related to environment.
-sun A term related to environment.
-sea A term related to environment.
-natu A term related to environment.
-forst A term related to environment.
-rive A term related to environment.
-ocean A term related to environment.
-clima A term related to environment.
-green A term related to environment.
-earth A term related to environment.
-plant A term related to environment.
+air The mixture of gases surrounding Earth and supporting life.
+soil The upper layer of earth where many plants grow.
+sun The star whose light and heat drive many natural processes on Earth.
+sea A large body of salt water, often part of an ocean.
+natu The living world and physical features that exist without human creation.
+forst A shortened puzzle form for a large area covered mainly by trees.
+rive A shortened puzzle form for flowing fresh water that supports habitats.
+ocean Earth's largest connected bodies of salt water.
+clima The usual pattern of weather in a region over many years.
+green Describing something that has a low impact on the environment.
+earth The planet and its land, water, air and living systems.
+plant A living organism that usually makes its own food using sunlight.
 
 Sports
-bal A term related to sports.
-goa A term related to sports.
-run A term related to sports.
-swi A term related to sports.
-team A term related to sports.
-jump A term related to sports.
-bike A term related to sports.
-coac A term related to sports.
-refs A term related to sports.
-court A term related to sports.
-field A term related to sports.
-score A term related to sports.
+bal A shortened puzzle form for the round object kicked, thrown or hit in many sports.
+goa A shortened puzzle form for the target a team tries to score into.
+run To move quickly on foot as part of an athletic event.
+swi A shortened puzzle form for moving through water using the arms and legs.
+team A group of athletes competing together.
+jump To push off the ground and become airborne.
+bike A two-wheeled vehicle ridden by pedaling.
+coac A shortened puzzle form for a person who trains and guides athletes.
+refs Officials who enforce rules during a game.
+court A marked playing surface for sports such as tennis or basketball.
+field An open playing area used for sports such as football or cricket.
+score The points earned by players or teams in a competition.
 
 Cooking
-foo A term related to cooking.
-coo A term related to cooking.
-hea A term related to cooking.
-pan A term related to cooking.
-pot A term related to cooking.
-salt A term related to cooking.
-pepr A term related to cooking.
-oil A term related to cooking.
-fire A term related to cooking.
-water A term related to cooking.
-chops A term related to cooking.
-slice A term related to cooking.
+foo A shortened puzzle form for something prepared and eaten as a meal.
+coo A shortened puzzle form for preparing food with heat.
+hea A shortened puzzle form for warmth used to cook ingredients.
+pan A shallow metal vessel used for frying or sautéing.
+pot A deep vessel used to boil or simmer food.
+salt A mineral seasoning that adds a sharp savory taste.
+pepr A shortened puzzle form for a pungent spice made from ground peppercorns.
+oil A cooking liquid fat used for frying, dressing or baking.
+fire Flames used to heat food over a stove or campfire.
+water A clear liquid used in boiling, steaming and mixing ingredients.
+chops Cuts food into small pieces with a knife.
+slice Cuts food into thin, flat pieces.
 
 Fashion
-hat A term related to fashion.
-sho A term related to fashion.
-soc A term related to fashion.
-bel A term related to fashion.
-shir A term related to fashion.
-pant A term related to fashion.
-dres A term related to fashion.
-coat A term related to fashion.
-bags A term related to fashion.
-watch A term related to fashion.
-cotton A term related to fashion.
-wools A term related to fashion.
+hat A shaped covering worn on the head.
+sho A shortened puzzle form for an item worn on the foot, often with a sole.
+soc A shortened puzzle form for a short garment worn on the foot inside a shoe.
+bel A shortened puzzle form for a strap worn around the waist to hold clothing.
+shir A shortened puzzle form for a garment covering the upper body and arms.
+pant A garment covering each leg separately, usually from waist to ankle.
+dres A shortened puzzle form for a one-piece garment worn on the body.
+coat An outer garment worn for warmth or protection.
+bags Carried containers used to hold personal belongings.
+watch A small timepiece worn on the wrist.
+cotton A soft natural fiber grown around the seeds of a plant.
+wools Fibers obtained from sheep or other animals and used in warm clothing.
 
 Architecture
-wal A term related to architecture.
-roo A term related to architecture.
-doo A term related to architecture.
-flo A term related to architecture.
-house A term related to architecture.
-floo A term related to architecture.
-beam A term related to architecture.
-wind A term related to architecture.
-colum A term related to architecture.
-stair A term related to architecture.
-archs A term related to architecture.
-domes A term related to architecture.
+wal A shortened puzzle form for an upright structure that encloses a room.
+roo A shortened puzzle form for the covering at the top of a building.
+doo A shortened puzzle form for a movable panel that closes an entrance.
+flo A shortened puzzle form for the lower surface of a room.
+house A building designed for people to live in.
+floo A shortened puzzle form for one storey or level of a building.
+beam A long structural piece that supports weight across a span.
+wind A guided opening that brings daylight into a building.
+colum A shortened puzzle form for a tall vertical support in a structure.
+stair A single step in a staircase.
+archs Curved structural openings that carry weight around a passage.
+domes Rounded roof structures shaped like part of a sphere.
 
 Transportation
-car A term related to transportation.
-bus A term related to transportation.
-bik A term related to transportation.
-rai A term related to transportation.
-road A term related to transportation.
-ship A term related to transportation.
-plan A term related to transportation.
-port A term related to transportation.
-engin A term related to transportation.
-motor A term related to transportation.
-fuel A term related to transportation.
-drive A term related to transportation.
+car A road vehicle that carries a small number of passengers.
+bus A large road vehicle that carries many passengers on a route.
+bik A shortened puzzle form for a two-wheeled vehicle moved by pedals.
+rai A shortened puzzle form for the track used by trains.
+road A prepared route for vehicles to travel between places.
+ship A large vessel designed to travel across water.
+plan A shortened puzzle form for an aircraft that carries people or cargo.
+port A place where ships load or unload passengers and goods.
+engin A shortened puzzle form for a machine that converts energy into motion.
+motor A machine that provides motion to a vehicle or device.
+fuel A material burned or processed to release usable energy.
+drive To control and move a vehicle along a route.
 
 Communication
-tal A term related to communication.
-hea A term related to communication.
-cha A term related to communication.
-cal A term related to communication.
-spea A term related to communication.
-text A term related to communication.
-writ A term related to communication.
-read A term related to communication.
-words A term related to communication.
-voice A term related to communication.
-sound A term related to communication.
-liste A term related to communication.
+tal A shortened puzzle form for a conversation between people.
+hea A shortened puzzle form for the part of the body that detects sound.
+cha A shortened puzzle form for a live talk between two or more people.
+cal A shortened puzzle form for a phone or video conversation.
+spea A shortened puzzle form for forming words aloud to share information.
+text Written words sent electronically to another person.
+writ The act of forming letters and words on a surface or screen.
+read To look at written words and understand their meaning.
+words Units of language used to express meaning.
+voice The sound produced when a person speaks or sings.
+sound Vibrations that travel through air and can be heard.
+liste To pay attention to sounds or spoken messages.
 
 Education
-red A term related to education.
-wri A term related to education.
-lea A term related to education.
-tea A term related to education.
-scho A term related to education.
-clas A term related to education.
-book A term related to education.
-test A term related to education.
-grade A term related to education.
-study A term related to education.
-lesson A term related to education.
-exams A term related to education.
+red A shortened puzzle form for the act of interpreting written words.
+wri A shortened puzzle form for putting letters and ideas into written form.
+lea A shortened puzzle form for gaining knowledge or a new skill.
+tea A shortened puzzle form for a person who helps students learn.
+scho A shortened puzzle form for a place where students receive instruction.
+clas A shortened puzzle form for a group of students learning together.
+book Pages joined together that provide information or a story.
+test A set of questions used to check what a learner knows.
+grade A mark or level showing the quality of a student's work.
+study To spend time learning about a subject.
+lesson A period of teaching focused on a particular subject.
+exams Formal assessments used to measure a learner's knowledge.
 
 Finance
-cas A term related to finance.
-coi A term related to finance.
-fun A term related to finance.
-bon A term related to finance.
-bank A term related to finance.
-save A term related to finance.
-spen A term related to finance.
-budg A term related to finance.
-stock A term related to finance.
-debt A term related to finance.
-tax A term related to finance.
-intere A term related to finance.
+cas A shortened puzzle form for physical money in notes and coins.
+coi A shortened puzzle form for a small round piece of metal used as money.
+fun A shortened puzzle form for money made available for a purpose.
+bon A shortened puzzle form for a debt certificate that pays interest.
+bank A financial institution that holds deposits and lends money.
+save To keep money for future use instead of spending it now.
+spen To use money to pay for goods or services.
+budg A shortened puzzle form for a plan of expected income and spending.
+stock A share representing partial ownership in a company.
+debt Money borrowed that must be repaid.
+tax Money required by government to pay for public services.
+intere A shortened puzzle form for the cost of borrowing money or the return on savings.
 
 Agriculture
-far A term related to agriculture.
-cro A term related to agriculture.
-see A term related to agriculture.
-soi A term related to agriculture.
-grow A term related to agriculture.
-plan A term related to agriculture.
-fie A term related to agriculture.
-sun A term related to agriculture.
-water A term related to agriculture.
-tract A term related to agriculture.
-harve A term related to agriculture.
-grain A term related to agriculture.
+far A shortened puzzle form for a person who cultivates land or raises livestock.
+cro A shortened puzzle form for a plant grown for food or sale.
+see A shortened puzzle form for the part of a plant that can grow into a new one.
+soi The loose upper layer of ground in which crops take root.
+grow To increase in size or develop from a seed.
+plan A living organism cultivated for food, fiber or other use.
+fie A shortened puzzle form for a piece of land used to grow crops.
+sun The source of light and warmth that helps plants grow.
+water A liquid supplied to crops through rain or irrigation.
+tract A large area of land used for farming or grazing.
+harve A shortened puzzle form for gathering mature crops from a field.
+grain Small hard seeds from cereal plants, such as wheat or rice.
 
 Manufacturing
-mak A term related to manufacturing.
-par A term related to manufacturing.
-too A term related to manufacturing.
-cut A term related to manufacturing.
-buil A term related to manufacturing.
-weld A term related to manufacturing.
-dril A term related to manufacturing.
-mill A term related to manufacturing.
-press A term related to manufacturing.
-cast A term related to manufacturing.
-facto A term related to manufacturing.
-machin A term related to manufacturing.
+mak A shortened puzzle form for producing or creating a finished item.
+par A shortened puzzle form for one piece or component of a larger product.
+too A shortened puzzle form for an instrument used to shape or assemble materials.
+cut To divide material with a blade or other sharp tool.
+buil To assemble materials into a structure or product.
+weld To join metal pieces by heating them until they fuse.
+dril A shortened puzzle form for a tool that makes round holes in material.
+mill A machine that grinds, cuts or shapes raw material.
+press A machine that applies strong pressure to form or flatten material.
+cast To shape a material by pouring it into a mold.
+facto A shortened puzzle form for a building where goods are made.
+machin A shortened puzzle form for a device that performs work using power.
 
 Energy
-oil A term related to energy.
-gas A term related to energy.
-coa A term related to energy.
-sun A term related to energy.
-wind A term related to energy.
-powe A term related to energy.
-fuel A term related to energy.
-heat A term related to energy.
-solar A term related to energy.
-batte A term related to energy.
-grid A term related to energy.
-electr A term related to energy.
+oil A liquid fossil fuel refined to make petrol and other products.
+gas A fuel that can be burned to produce heat or electricity.
+coa A shortened puzzle form for a black fossil fuel mined from the ground.
+sun The star that supplies Earth with light and energy.
+wind Moving air that can turn turbines to generate electricity.
+powe A shortened puzzle form for the rate at which energy is produced or used.
+fuel A material used to release energy through burning or another process.
+heat Thermal energy that flows from warmer places to cooler ones.
+solar Describing energy captured from sunlight.
+batte A shortened puzzle form for a device that stores chemical energy as electricity.
+grid A connected network that distributes electricity to users.
+electr A shortened puzzle form for the energy carried by moving electric charges.
 
 Water
-sea A term related to water.
-tap A term related to water.
-dro A term related to water.
-rai A term related to water.
-lake A term related to water.
-rive A term related to water.
-wave A term related to water.
-drin A term related to water.
-wash A term related to water.
-swim A term related to water.
-sprin A term related to water.
-ocean A term related to water.
+sea Salt water covering a large part of Earth's surface.
+tap A valve that controls water flowing from a pipe.
+dro A shortened puzzle form for a small rounded amount of liquid.
+rai A shortened puzzle form for water falling from clouds.
+lake A body of water surrounded by land.
+rive A shortened puzzle form for a channel of flowing fresh water.
+wave A moving ridge or swell on the surface of water.
+drin To take liquid into the mouth and swallow it.
+wash To clean something using water and often soap.
+swim To move through water using the body or limbs.
+sprin A shortened puzzle form for a natural flow of water from the ground.
+ocean A vast body of salt water that surrounds continents.
 
 Air
-air A term related to air.
-sky A term related to air.
-win A term related to air.
-fog A term related to air.
-bird A term related to air.
-fly A term related to air.
-plan A term related to air.
-clou A term related to air.
-breez A term related to air.
-storm A term related to air.
-oxyge A term related to air.
-atmos A term related to air.
+air The invisible mixture of gases people breathe.
+sky The apparent open space above the ground.
+win A shortened puzzle form for moving air outdoors.
+fog A cloud of tiny water droplets close to the ground.
+bird A feathered animal with wings and a beak.
+fly To move through the air using wings or an aircraft.
+plan A shortened puzzle form for an aircraft that travels through the air.
+clou A shortened puzzle form for a visible mass of tiny water droplets in the sky.
+breez A shortened puzzle form for a light, gentle wind.
+storm A period of severe weather with strong wind or precipitation.
+oxyge A shortened puzzle form for the gas many animals need to breathe.
+atmos The layer of gases surrounding a planet.
 
 Fire
-fir A term related to fire.
-ash A term related to fire.
-fue A term related to fire.
-hea A term related to fire.
-flam A term related to fire.
-burn A term related to fire.
-smok A term related to fire.
-spar A term related to fire.
-match A term related to fire.
-candl A term related to fire.
-torch A term related to fire.
-ember A term related to fire.
+fir A shortened puzzle form for the rapid chemical reaction that releases heat and light.
+ash Powdery residue left after a material has burned.
+fue A shortened puzzle form for material that can be burned to make heat.
+hea A shortened puzzle form for warmth produced by a flame.
+flam A visible stream of hot, glowing gas from a fire.
+burn To be damaged or consumed by heat or flame.
+smok A shortened puzzle form for gases and particles rising from a fire.
+spar A shortened puzzle form for a tiny glowing piece thrown off by a flame.
+match A small stick with a treated tip that lights when struck.
+candl A shortened puzzle form for wax surrounding a wick that can be lit.
+torch A portable light or flame source carried by hand.
+ember A small glowing piece of wood or coal left in a fire.
 
 Metal
-tin A term related to metal.
-lea A term related to metal.
-zin A term related to metal.
-ore A term related to metal.
-iron A term related to metal.
-stee A term related to metal.
-copp A term related to metal.
-gold A term related to metal.
-silve A term related to metal.
-nicke A term related to metal.
-mine A term related to metal.
-cast A term related to metal.
+tin A soft, silvery metal used in coatings and alloys.
+lea A shortened puzzle form for a dense, soft metal with the symbol Pb.
+zin A shortened puzzle form for a bluish metal that resists corrosion.
+ore Rock from which a metal can be extracted.
+iron A strong metal used widely in tools and construction.
+stee A shortened puzzle form for iron mixed with carbon to make a strong material.
+copp A shortened puzzle form for a reddish metal that conducts electricity well.
+gold A yellow precious metal used in jewelry and electronics.
+silve A shortened puzzle form for a shiny precious metal with the symbol Ag.
+nicke A shortened puzzle form for a hard, silvery metal used in stainless steel.
+mine A place where people dig to extract metal-bearing rock.
+cast To form a metal object by pouring molten metal into a mold.
 
 Glass
-jar A term related to glass.
-cup A term related to glass.
-len A term related to glass.
-san A term related to glass.
-glas A term related to glass.
-wind A term related to glass.
-bott A term related to glass.
-mirr A term related to glass.
-scree A term related to glass.
-silic A term related to glass.
-prism A term related to glass.
-fiber A term related to glass.
+jar A wide-mouthed glass container used to store food or liquids.
+cup A small vessel that can be made from drinking glass.
+len A shortened puzzle form for a curved piece of glass used to focus light.
+san A shortened puzzle form for the main ingredient melted to make ordinary glass.
+glas A hard, brittle material often made by melting sand with other ingredients.
+wind A transparent pane fitted into a building opening.
+bott A shortened puzzle form for a narrow-necked container used to hold liquids.
+mirr A shortened puzzle form for a smooth surface that reflects a clear image.
+scree Small loose stones or glass-like fragments on a slope.
+silic A shortened puzzle form for the mineral compound that forms much of sand.
+prism A transparent solid that bends or splits light into colors.
+fiber A thin strand of glass used in insulation or signal transmission.
 
 Plastic
-bag A term related to plastic.
-cup A term related to plastic.
-for A term related to plastic.
-wra A term related to plastic.
-mold A term related to plastic.
-shee A term related to plastic.
-film A term related to plastic.
-toy A term related to plastic.
-poly A term related to plastic.
-vinyl A term related to plastic.
-nylon A term related to plastic.
-acryl A term related to plastic.
+bag A flexible container often made from a plastic film.
+cup A disposable drinking vessel made from molded polymer.
+for A shortened puzzle form for a moldable material used to make household goods.
+wra A shortened puzzle form for a thin plastic covering used to protect or package items.
+mold A hollow form used to shape soft plastic as it hardens.
+shee A shortened puzzle form for a flat, thin piece of plastic.
+film A very thin layer of flexible plastic.
+toy An object designed for play, often molded from plastic.
+poly A shortened name for a polymer, a material made of long molecular chains.
+vinyl A durable plastic used for flooring, records and pipes.
+nylon A strong synthetic plastic fiber used in clothing and rope.
+acryl A shortened puzzle form for a clear plastic used as a lightweight glass substitute.
 
 Textile
-yar A term related to textile.
-dye A term related to textile.
-sew A term related to textile.
-kni A term related to textile.
-weav A term related to textile.
-thre A term related to textile.
-fabri A term related to textile.
-cotto A term related to textile.
-wool A term related to textile.
-silk A term related to textile.
-linen A term related to textile.
-hemp A term related to textile.
+yar A shortened puzzle form for fibers twisted together for knitting or weaving.
+dye A substance used to give color to fabric.
+sew To join pieces of fabric using a needle and thread.
+kni A shortened puzzle form for making fabric by interlocking loops of yarn.
+weav To make cloth by crossing threads over and under one another.
+thre A shortened puzzle form for a thin strand used to sew or weave fabric.
+fabri A shortened puzzle form for cloth produced by weaving, knitting or felting fibers.
+cotto A shortened puzzle form for a soft plant fiber used in clothing and sheets.
+wool Soft, curly fiber from sheep or similar animals.
+silk A smooth, strong fiber produced by silkworms.
+linen Cloth made from fibers of the flax plant.
+hemp A strong plant fiber used to make rope and coarse fabric.
 
 Wood
-log A term related to wood.
-oak A term related to wood.
-pin A term related to wood.
-ced A term related to wood.
-tree A term related to wood.
-wood A term related to wood.
-boar A term related to wood.
-plan A term related to wood.
-beam A term related to wood.
-branc A term related to wood.
-leaf A term related to wood.
-root A term related to wood.
+log A cut section of a tree trunk used for building or fuel.
+oak A strong hardwood tree that produces acorns.
+pin A shortened puzzle form for a tall evergreen tree with needle-like leaves.
+ced A shortened puzzle form for a fragrant evergreen tree whose wood resists decay.
+tree A tall woody plant with a trunk and spreading branches.
+wood The hard material that forms the trunk and branches of a tree.
+boar A shortened puzzle form for a flat sawn piece of wood used in construction.
+plan A shortened puzzle form for a long, narrow piece of prepared wood.
+beam A thick horizontal piece of wood that supports a structure.
+branc A shortened puzzle form for an arm-like part growing from a tree trunk.
+leaf A flat plant part that captures sunlight for photosynthesis.
+root The part of a plant that anchors it and absorbs water from soil.
 
 Stone
-roc A term related to stone.
-san A term related to stone.
-gem A term related to stone.
-ore A term related to stone.
-ston A term related to stone.
-pebl A term related to stone.
-clif A term related to stone.
-cave A term related to stone.
-mount A term related to stone.
-grani A term related to stone.
-marbl A term related to stone.
-bould A term related to stone.
+roc A shortened puzzle form for a hard mass of mineral material.
+san A shortened puzzle form for tiny grains of weathered rock.
+gem A precious or semiprecious stone cut and polished for jewelry.
+ore Rock containing a mineral that can be mined for value.
+ston A shortened puzzle form for a small piece of hard mineral material.
+pebl A shortened puzzle form for a smooth, rounded stone on a beach or riverbed.
+clif A shortened puzzle form for a steep rock face or high exposed edge.
+cave A natural hollow opening in rock, often large enough to enter.
+mount A shortened puzzle form for a high natural rise of land.
+grani A shortened puzzle form for a hard, speckled rock used in buildings.
+marbl A shortened puzzle form for a smooth stone often carved into sculpture.
+bould A shortened puzzle form for a very large rounded rock.
 
 Paper
-ink A term related to paper.
-pen A term related to paper.
-new A term related to paper.
-pul A term related to paper.
-pape A term related to paper.
-shee A term related to paper.
-page A term related to paper.
-book A term related to paper.
-card A term related to paper.
-box A term related to paper.
-bag A term related to paper.
-fold A term related to paper.
+ink Liquid used to write, draw or print marks on a page.
+pen A handheld tool that places ink on paper.
+new A shortened puzzle form for a printed report of recent events.
+pul A shortened puzzle form for mashed plant fibers used to manufacture paper.
+pape A thin material made from pressed plant fibers and used for writing.
+shee A shortened puzzle form for one flat piece of paper.
+page One side of a sheet in a book or document.
+book A bound collection of printed or written pages.
+card A stiff piece of paper used for notes, greetings or games.
+box A rigid paperboard container used to store or ship items.
+bag A paper container with open handles or folded sides.
+fold To bend paper so one part lies over another.
 
 Ink
-ink A term related to ink.
-pen A term related to ink.
-red A term related to ink.
-blu A term related to ink.
-blac A term related to ink.
-writ A term related to ink.
-draw A term related to ink.
-colo A term related to ink.
-marke A term related to ink.
-dye A term related to ink.
-pigme A term related to ink.
-print A term related to ink.
+ink A colored fluid used to make marks on a surface.
+pen A writing instrument that delivers a line of ink.
+red A vivid color of ink often used to mark corrections.
+blu A shortened puzzle form for the color of many dark inks and the clear sky.
+blac A shortened puzzle form for the darkest color used in writing ink.
+writ To form letters with a pen or another writing tool.
+draw To make a picture using lines, often with ink.
+colo A shortened puzzle form for the property that gives ink its visual appearance.
+marke A shortened puzzle form for a visible sign or line made with ink.
+dye A coloring substance that can be mixed into ink.
+pigme A shortened puzzle form for a fine colored powder used to make ink opaque.
+print To reproduce words or images on paper using ink.
 
 Adhesive
-glu A term related to adhesive.
-tap A term related to adhesive.
-pas A term related to adhesive.
-fix A term related to adhesive.
-bond A term related to adhesive.
-join A term related to adhesive.
-seal A term related to adhesive.
-stic A term related to adhesive.
-attac A term related to adhesive.
-epoxy A term related to adhesive.
-cemen A term related to adhesive.
-grip A term related to adhesive.
+glu A shortened puzzle form for a sticky substance used to join surfaces.
+tap A shortened puzzle form for sticky strip used to hold or repair items.
+pas A shortened puzzle form for a thick sticky mixture used to attach paper.
+fix To secure something in place so it does not move.
+bond A strong connection formed between joined surfaces.
+join To bring separate parts together so they stay connected.
+seal To close a gap or opening so air or liquid cannot pass through.
+stic A shortened puzzle form for a sticky rod of glue used in a glue gun.
+attac To fasten one thing to another with adhesive.
+epoxy A strong resin adhesive that hardens after two parts are mixed.
+cemen A shortened puzzle form for a powder that hardens when mixed with water.
+grip The hold that keeps an object or joined surface from slipping.
 
 Coating
-pai A term related to coating.
-coa A term related to coating.
-sea A term related to coating.
-dry A term related to coating.
-varn A term related to coating.
-stai A term related to coating.
-prim A term related to coating.
-spra A term related to coating.
-brush A term related to coating.
-roll A term related to coating.
-dip A term related to coating.
-cure A term related to coating.
+pai A shortened puzzle form for a colored liquid layer applied to a surface.
+coa A shortened puzzle form for a protective layer covering a material.
+sea A shortened puzzle form for a finish that blocks liquid from passing through.
+dry To lose moisture so a wet coating becomes firm.
+varn A shortened puzzle form for a clear protective finish applied to wood.
+stai A shortened puzzle form for a colored liquid that soaks into and tints wood.
+prim A shortened puzzle form for an undercoat that prepares a surface for paint.
+spra A shortened puzzle form for applying a fine coating through a nozzle.
+brush A tool with bristles used to spread paint or finish.
+roll To apply paint with a rotating cylinder covered in absorbent material.
+dip To coat an object by briefly immersing it in liquid.
+cure To harden a coating through drying, heating or a chemical reaction.
 
 Lubricant
-oil A term related to lubricant.
-lub A term related to lubricant.
-gel A term related to lubricant.
-dri A term related to lubricant.
-grea A term related to lubricant.
-flu A term related to lubricant.
-slic A term related to lubricant.
-smoo A term related to lubricant.
-engin A term related to lubricant.
-gear A term related to lubricant.
-bear A term related to lubricant.
-chain A term related to lubricant.
+oil A liquid that reduces friction between moving surfaces.
+lub A shortened puzzle form for a substance used to reduce wear in machinery.
+gel A thick lubricant that stays in place on a surface.
+dri A shortened puzzle form for a product used on a moving part to reduce friction.
+grea A shortened puzzle form for a thick lubricant used on bearings and joints.
+flu A shortened puzzle form for a liquid that carries heat and lubricates machinery.
+slic A shortened puzzle form for a slippery quality that helps surfaces move easily.
+smoo A shortened puzzle form for a surface quality created when friction is reduced.
+engin A shortened puzzle form for a machine with moving parts that may need lubrication.
+gear A toothed wheel that transfers motion inside a machine.
+bear A shortened puzzle form for a part that supports a rotating shaft.
+chain A linked series of metal pieces that can need lubricant to move quietly.
 
 Cleaning
-soa A term related to cleaning.
-mop A term related to cleaning.
-dus A term related to cleaning.
-wip A term related to cleaning.
-clea A term related to cleaning.
-wash A term related to cleaning.
-rins A term related to cleaning.
-dry A term related to cleaning.
-scru A term related to cleaning.
-swee A term related to cleaning.
-shin A term related to cleaning.
-fresh A term related to cleaning.
+soa A shortened puzzle form for a cleansing product that lathers in water.
+mop A tool with a long handle and absorbent head for washing floors.
+dus A shortened puzzle form for fine dirt that settles on surfaces.
+wip To clean or dry a surface by rubbing it with a cloth.
+clea A shortened puzzle form for removing dirt or unwanted marks.
+wash To clean using water and often soap or detergent.
+rins To wash away soap or loose dirt with clean water.
+dry To remove moisture from an object or surface.
+scru To clean by rubbing hard with a brush or rough pad.
+swee To clear dirt from a floor with a broom.
+shin To make a surface bright by polishing it.
+fresh Free from dirt, stale smells or contamination.
+
