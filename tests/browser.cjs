@@ -1,4 +1,5 @@
 const { chromium } = require("playwright-core");
+const assert = require("node:assert/strict");
 (async () => {
   const browser = await chromium.launch({ channel: "msedge" });
   try {
@@ -8,6 +9,9 @@ const { chromium } = require("playwright-core");
         hasTouch: true,
       });
     for (const p of [a, b]) {
+      await p.emulateMedia({
+        reducedMotion: p === b ? "reduce" : "no-preference",
+      });
       p.setDefaultTimeout(30000);
       p.on("pageerror", (err) => console.error(err.message));
       p.on("console", (msg) => {
@@ -20,7 +24,68 @@ const { chromium } = require("playwright-core");
     }
     const click = (p, text) =>
       p.getByRole("button", { name: text, exact: true }).click();
-    await a.locator(".mode").first().click();
+    for (const p of [a, b]) {
+      await p.locator(".mode").first().click();
+      assert.equal(await p.locator(".stop").count(), 100);
+      assert.equal(await p.locator(".stop:disabled").count(), 99);
+      assert.equal(await p.locator(".finale").count(), 10);
+      const scenes = [
+        "breakfast",
+        "town",
+        "jungle",
+        "savanna",
+        "volcano",
+        "geometry",
+        "space",
+        "lab",
+        "chess",
+        "studio",
+      ];
+      const effects = new Set();
+      for (const [index, name] of scenes.entries()) {
+        const scene = p.locator("#world-" + index);
+        await scene.evaluate((el) =>
+          el.scrollIntoView({ block: "start", behavior: "instant" }),
+        );
+        await p.waitForFunction(
+          (i) => document.querySelector(".active-world")?.id === "world-" + i,
+          index,
+        );
+        const source = await scene.locator("img").evaluate(async (img) => {
+          await img.decode();
+          return new URL(img.currentSrc).pathname;
+        });
+        assert.equal(source, "/" + name + (p === b ? "-tall" : "") + ".webp");
+        const effect = await scene
+          .locator(".effects svg")
+          .first()
+          .evaluate((el) => el.getAnimations()[0]?.animationName);
+        assert.equal(Boolean(effect), p === a);
+        effects.add(effect);
+        if (name === "jungle" || name === "lab") {
+          await scene.screenshot({
+            path: "tmp/" + name + (p === b ? "-phone" : "") + ".png",
+            animations: "disabled",
+          });
+        }
+      }
+      if (p === a) assert.equal(effects.size, 10);
+      await p.evaluate(() => window.scrollTo(0, 0));
+      await p.waitForTimeout(500);
+      await p.screenshot({
+        path: p === a ? "tmp/map.png" : "tmp/map-phone.png",
+        animations: "disabled",
+      });
+      await p.selectOption("#world-select", { index: 9 });
+      await p.waitForFunction(
+        () =>
+          document.querySelector("#world-9").getBoundingClientRect().top < 200,
+      );
+      await p.locator(".map-tools button").click();
+      await p.waitForFunction(() => window.scrollY < 5);
+    }
+    await click(b, "Menu");
+    await click(b, "Dashboard");
     await a.click("#current");
     await a.waitForSelector(".board");
     for (let k = 0; k < 2; k++) {
@@ -44,6 +109,16 @@ const { chromium } = require("playwright-core");
     }
     await click(a, "Back to Solo journey");
     await a.waitForSelector("#current");
+    assert.match(
+      await a.locator("#current").getAttribute("aria-label"),
+      /^Level 2 /,
+    );
+    assert.equal(await a.locator(".cleared").count(), 1);
+    await a.locator(".map-tools select").first().selectOption("6 × 6");
+    assert.match(
+      await a.locator("#current").getAttribute("aria-label"),
+      /^Level 1 /,
+    );
     await a.reload();
     await a.waitForFunction(() => me?.level === 1);
     await click(a, "Tasks");
@@ -96,3 +171,4 @@ const { chromium } = require("playwright-core");
     await browser.close();
   }
 })();
+
