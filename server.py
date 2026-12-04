@@ -261,7 +261,7 @@ def action(players, uid, data, now):
         if op == "solo":
             number = whole_number(data["number"], "Level")
             require(
-                1 <= number <= 100
+                1 <= number <= len(TOPICS) * 10
                 and (number == 1 or f"s-{n}-{number-1}" in p["records"]),
                 "Level locked.",
             )
@@ -272,7 +272,7 @@ def action(players, uid, data, now):
         else:
             theme = whole_number(data["theme"], "Theme")
             difficulty = data["difficulty"]
-            require(theme in range(10) and difficulty in DIFFICULTIES)
+            require(theme in range(len(TOPICS)) and difficulty in DIFFICULTIES)
             topic = list(TOPICS)[theme]
             if op == "task":
                 variant = whole_number(data["variant"], "Hunt")

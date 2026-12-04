@@ -38,6 +38,11 @@ def puzzle(n, topic, difficulty, seed, count=None, anchor=0):
     # Two rotated anchors ensure all vocabulary appears across ten levels.
     chosen = [pool[anchor % 12], pool[(anchor + 6) % 12]]
     rest = [w for w in pool if w not in chosen]
+    # On a small board, two long anchors can crowd out the remaining words.
+    # Keep the first anchor and let the normal fit check choose the second.
+    shortest = sorted(map(len, rest))[:count - 2]
+    if sum(map(len, chosen)) + sum(shortest) > n * n:
+        rest.append(chosen.pop())
     rng.shuffle(rest)
     while len(chosen) < count:
         for word in rest:
@@ -90,12 +95,12 @@ def match(board, found, path):
     n = board["n"]
     if (
         not isinstance(path, list)
-        or not 3 <= len(path) <= 5
+        or not 3 <= len(path) <= 6
         or any(type(x) is not int or not 0 <= x < n * n for x in path)
         or len(set(path)) != len(path)
         or not all(adjacent(a, b, n) for a, b in zip(path, path[1:]))
     ):
-        raise ValueError("Connect 3–5 different neighbouring letters.")
+        raise ValueError("Connect 3–6 different neighbouring letters.")
     word = "".join(board["tiles"][i] for i in path)
     if word not in board["paths"] or word in found:
         raise ValueError("Try another target word.")
