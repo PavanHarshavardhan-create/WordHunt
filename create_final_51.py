@@ -156,15 +156,32 @@ COMMUNITY_CLUES = {
     "peace": "A state without war or serious conflict.",
 }
 
+# Reuse current meanings when regenerating the word list so clue edits survive.
+EXISTING_CLUES = {}
+try:
+    with open("vocabulary.txt", encoding="utf-8") as current_file:
+        current_vocabulary = current_file.read()
+except OSError:
+    current_vocabulary = ""
+
+for section in current_vocabulary.strip().split("\\n\\n"):
+    if not section:
+        continue
+    topic, *rows = section.splitlines()
+    EXISTING_CLUES[topic] = dict(row.split(" ", 1) for row in rows)
+
 output_lines = []
 for world_name, words in ALL_TOPICS_FINAL.items():
     output_lines.append(world_name)
     for word in words:
-        definition = (
-            COMMUNITY_CLUES.get(word, f"A term related to {world_name.lower()}.")
-            if world_name == "Community"
-            else f"A term related to {world_name.lower()}."
-        )
+        definition = EXISTING_CLUES.get(world_name, {}).get(word)
+        if definition is None:
+            if world_name == "Community":
+                definition = COMMUNITY_CLUES.get(
+                    word, f"A term related to {world_name.lower()}."
+                )
+            else:
+                definition = f"A term related to {world_name.lower()}."
         output_lines.append(f"{word} {definition}")
     output_lines.append("")
 
