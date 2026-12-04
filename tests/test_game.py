@@ -19,13 +19,14 @@ class WebTests(unittest.TestCase):
             self.call("trace", id=g["id"], index=g["index"], path=path)
         return g
 
-    def test_all_300_levels(self):
-        self.assertEqual(len(set().union(*TOPICS.values())), 120)
+    def test_all_solo_levels(self):
+        all_words = set().union(*TOPICS.values())
+        last = len(TOPICS) * 10
         with self.assertRaises(ValueError):
             self.call("solo", number=2, n=4)
         for n in SIZES:
             covered = set()
-            for number in range(1, 101):
+            for number in range(1, last + 1):
                 self.call("solo", number=number, n=n)
                 g = self.clear()
                 self.assertEqual(g["status"], "complete")
@@ -33,12 +34,14 @@ class WebTests(unittest.TestCase):
                 if number % 10 == 0:
                     self.assertEqual(g["boards"][0]["difficulty"], "Hard")
                 self.call("leave", id=g["id"])
-            self.assertEqual(len(covered), 120)
-        self.assertEqual(level(self.players["a"]), 300)
+            self.assertEqual(covered, all_words)
+            with self.assertRaises(ValueError):
+                self.call("solo", number=last + 1, n=n)
+        self.assertEqual(level(self.players["a"]), last * len(SIZES))
 
-    def test_270_tasks_and_replay(self):
+    def test_all_tasks_and_replay(self):
         for n, cap in zip(SIZES, (4, 8, 12)):
-            for theme in range(10):
+            for theme in range(len(TOPICS)):
                 for grade, d in enumerate(DIFFICULTIES):
                     for variant in range(3):
                         args = dict(n=n, theme=theme, difficulty=d, variant=variant)
@@ -53,7 +56,7 @@ class WebTests(unittest.TestCase):
                         self.call("leave", id=g["id"])
         self.call("task", **args)
         self.clear()
-        self.assertEqual(self.call("state")["players"]["a"]["points"], 5400)
+        self.assertEqual(self.call("state")["players"]["a"]["points"], 540 * len(TOPICS))
 
     def test_custom_capacity(self):
         for topic in TOPICS:

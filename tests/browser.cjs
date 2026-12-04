@@ -18,7 +18,7 @@ const assert = require("node:assert/strict");
       p.on("console", (msg) => {
         if (msg.type() === "error") errors.push(msg.text());
       });
-      await p.goto("http://127.0.0.1:8134");
+      await p.goto("http://127.0.0.1:" + (process.env.TEST_PORT || "8134"));
       await p.waitForSelector(".mode");
       await p.waitForTimeout(650);
       await p.screenshot({ path: p === a ? "tmp/home.png" : "tmp/mobile.png" });
@@ -27,22 +27,19 @@ const assert = require("node:assert/strict");
       p.getByRole("button", { name: text, exact: true }).click();
     for (const p of [a, b]) {
       await click(p, "View map");
-      assert.equal(await p.locator(".stop").count(), 100);
-      assert.equal(await p.locator(".stop:disabled").count(), 99);
-      assert.equal(await p.locator(".finale").count(), 10);
-      const scenes = [
-        "breakfast",
-        "town",
-        "jungle",
-        "savanna",
-        "volcano",
-        "geometry",
-        "space",
-        "lab",
-        "chess",
-        "studio",
-      ];
-      for (const [index, name] of scenes.entries()) {
+      // Every world needs unique scenery that decodes on both screen sizes.
+      const names = await p.evaluate(() =>
+        topics.map((topic) => scenes[topic]),
+      );
+      assert.ok(names.length >= 51);
+      assert.equal(new Set(names).size, names.length);
+      assert.equal(await p.locator(".stop").count(), names.length * 10);
+      assert.equal(
+        await p.locator(".stop:disabled").count(),
+        names.length * 10 - 1,
+      );
+      assert.equal(await p.locator(".finale").count(), names.length);
+      for (const [index, name] of names.entries()) {
         const scene = p.locator("#world-" + index);
         await scene.evaluate((el) =>
           el.scrollIntoView({ block: "start", behavior: "instant" }),
@@ -64,7 +61,7 @@ const assert = require("node:assert/strict");
           await p.locator("#world-select").evaluate((el) => el.selectedIndex),
           index,
         );
-        if (name === "jungle" || name === "lab") {
+        if (name === "space2" || name === "soap") {
           await scene.screenshot({
             path: "tmp/" + name + (p === b ? "-phone" : "") + ".png",
             animations: "disabled",
@@ -153,8 +150,8 @@ const assert = require("node:assert/strict");
       if (p === b) await click(p, "Menu");
       await click(p, "Friends");
       await p.fill("#search", await (p === a ? b : a).evaluate(() => me.id));
-      await p.locator("#people button").click();
-      await p.getByText("Open profile").click();
+      await p.locator("#people .friend-add").click();
+      await p.locator("#people .friend-open").click();
     }
     await a.fill("#chat", "Ready?");
     await click(a, "Send");
@@ -183,7 +180,6 @@ const assert = require("node:assert/strict");
         "Friends",
         "Rankboard",
         "Profile",
-        "Overview",
         "Solo journey",
       ]) {
         const fits = await a.evaluate((name) => {

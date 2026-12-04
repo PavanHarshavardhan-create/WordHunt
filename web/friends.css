@@ -1,0 +1,297 @@
+/* Friends screen: keep the layout styles separate from the shared game screens. */
+.friends-page {
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* The introduction and player ID explain how to connect before the list begins. */
+.friends-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(15rem, 0.7fr);
+  align-items: center;
+  gap: 2rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid #dce5d8;
+  border-radius: 24px;
+  background: linear-gradient(125deg, #edf4e7, #fff1e5);
+}
+
+.friends-hero-copy .eyebrow {
+  margin-bottom: 0.7rem;
+}
+
+.friends-hero-copy .title {
+  max-width: 13ch;
+  margin: 0;
+}
+
+.friends-hero-copy p {
+  max-width: 44ch;
+  margin: 0.8rem 0 0;
+}
+
+.friends-id-card {
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+}
+
+.friends-id-label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.friends-id-card code {
+  display: block;
+  margin: 0.6rem 0;
+  color: var(--accent);
+  font: 650 1.05rem/1.45 ui-monospace, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.friends-id-card small {
+  line-height: 1.4;
+}
+
+/* Three quick counts give context before the player cards. */
+.friends-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.friend-stat {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+}
+
+.friend-stat strong {
+  display: block;
+  color: var(--ink);
+  font: 650 1.55rem/1.15 var(--heading);
+}
+
+.friend-stat span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Search stays above both groups so the same field filters each list. */
+.friends-finder {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+}
+
+.friends-finder-copy h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.friends-finder-copy p {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+}
+
+.friends-search {
+  flex: 1;
+  max-width: 32rem;
+  gap: 0.4rem;
+}
+
+.friends-search input {
+  width: 100%;
+  margin: 0;
+}
+
+/* Keep each card's identity, status, stats, and action in predictable places. */
+.friend-section {
+  margin-top: 0.5rem;
+}
+
+.friend-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.friend-section-heading h2 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.friend-section-heading span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.friend-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.friend-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+}
+
+.friend-card-top,
+.friend-identity,
+.friend-presence {
+  display: flex;
+  align-items: center;
+}
+
+.friend-card-top {
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.friend-identity {
+  min-width: 0;
+  gap: 0.75rem;
+}
+
+.friend-identity .avatar {
+  width: 3rem;
+  flex: 0 0 3rem;
+}
+
+.friend-name-block {
+  min-width: 0;
+}
+
+.friend-name-block h3 {
+  overflow-wrap: anywhere;
+  font-size: 1.05rem;
+}
+
+.friend-player-id {
+  margin: 0.2rem 0 0;
+  font: 0.78rem/1.4 ui-monospace, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.friend-presence {
+  flex: 0 0 auto;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.friend-presence .dot.on {
+  box-shadow: 0 0 0 3px #e6f3e8;
+}
+
+.friend-card-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.friend-card-details span {
+  padding: 0.35rem 0.6rem;
+  border-radius: 9px;
+  background: #f5f6f0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.friend-card-details strong {
+  margin-right: 0.3rem;
+  color: var(--ink);
+}
+
+.friend-card button {
+  width: 100%;
+}
+
+.friend-open {
+  border-color: #c9d9c9;
+  background: #edf4ec;
+  color: var(--accent);
+}
+
+.friend-open:hover {
+  background: #e2eee1;
+}
+
+.friends-empty {
+  margin-top: 1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px dashed #cbd5c7;
+  border-radius: 16px;
+  background: #fffdf8;
+  text-align: center;
+}
+
+.friends-empty h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.friends-empty p {
+  margin: 0.5rem auto 0;
+}
+
+/* Stack the intro and search on phones while keeping the counts readable. */
+@media (max-width: 44rem) {
+  .friends-hero {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    border-radius: 18px;
+  }
+
+  .friends-finder {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .friends-search {
+    max-width: none;
+  }
+}
+
+@media (max-width: 28rem) {
+  .friends-stats {
+    gap: 0.45rem;
+  }
+
+  .friend-stat {
+    padding: 0.7rem 0.6rem;
+  }
+
+  .friend-stat strong {
+    font-size: 1.35rem;
+  }
+
+  .friend-stat span {
+    font-size: 0.78rem;
+  }
+
+  .friend-card-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

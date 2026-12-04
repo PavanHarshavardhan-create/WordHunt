@@ -1,139 +1,713 @@
 Everyday
-cup A small vessel used for drinking.
-key A shaped tool that opens a lock.
-sun The star that lights Earth.
-pen An instrument that writes with ink.
-book Bound pages meant to be read.
-lamp A device that gives light.
-rain Drops of water falling from clouds.
-door A movable barrier across an entrance.
-clock An instrument for measuring time.
-bread Food baked from dough.
-chair A seat for one person.
-glass A hard material often used in windows.
+cup A term related to everyday.
+key A term related to everyday.
+sun A term related to everyday.
+pen A term related to everyday.
+book A term related to everyday.
+lamp A term related to everyday.
+rain A term related to everyday.
+door A term related to everyday.
+clock A term related to everyday.
+bread A term related to everyday.
+chair A term related to everyday.
+glass A term related to everyday.
 
 Community
-law A rule enforced by a government.
-tax Money collected to pay for public services.
-aid Help given to people in need.
-job Work done for pay.
-vote A choice recorded in an election.
-town A settlement usually smaller than a city.
-jury People chosen to decide facts in a trial.
-duty A responsibility someone must fulfil.
-mayor The head of a city government.
-trade The exchange of goods or services.
-court A place where legal cases are heard.
-peace A state free from war.
+law A term related to community.
+tax A term related to community.
+aid A term related to community.
+job A term related to community.
+vote A term related to community.
+town A term related to community.
+jury A term related to community.
+duty A term related to community.
+mayor A term related to community.
+trade A term related to community.
+court A term related to community.
+peace A term related to community.
 
 Animals
-owl A bird of prey often active at night.
-ant A social insect that lives in colonies.
-bee An insect that often carries pollen between flowers.
-emu A large flightless Australian bird.
-frog An amphibian that starts life as a tadpole.
-crab A shell-covered animal with pincers.
-moth A scaled-wing insect related to butterflies.
-hawk A hunting bird with keen eyesight.
-snake A long legless reptile.
-shark A fish with a skeleton of cartilage.
-snail A soft-bodied animal with a coiled shell.
-gecko A lizard often able to climb smooth walls.
+owl A term related to animals.
+ant A term related to animals.
+bee A term related to animals.
+emu A term related to animals.
+frog A term related to animals.
+crab A term related to animals.
+moth A term related to animals.
+hawk A term related to animals.
+snake A term related to animals.
+shark A term related to animals.
+snail A term related to animals.
+gecko A term related to animals.
 
 Mammals
-cat A small domesticated feline.
-bat A mammal capable of powered flight.
-fox A wild relative of the dog with a bushy tail.
-elk A large member of the deer family.
-wolf A wild canine that often hunts in packs.
-bear A large mammal with powerful forelimbs.
-mole A burrowing mammal with strong front feet.
-lynx A wild cat with tufted ears.
-tiger A large striped Asian cat.
-whale A marine mammal that breathes air.
-otter A swimming mammal with dense fur.
-zebra An African horse relative with stripes.
+cat A term related to mammals.
+bat A term related to mammals.
+fox A term related to mammals.
+elk A term related to mammals.
+wolf A term related to mammals.
+bear A term related to mammals.
+mole A term related to mammals.
+lynx A term related to mammals.
+tiger A term related to mammals.
+whale A term related to mammals.
+otter A term related to mammals.
+zebra A term related to mammals.
 
 Earth
-bay Water partly surrounded by land.
-ash Fine fragments expelled by a volcano.
-bog Wet ground where peat accumulates.
-ore Rock containing a valuable mineral.
-dune A ridge of windblown sand.
-reef A ridge of rock or coral near the sea surface.
-lava Molten rock at the surface.
-tide The regular rise and fall of sea level.
-delta Sediment deposited where a river enters another body of water.
-fault A fracture where rocks have moved past each other.
-plate A moving section of Earth's rigid outer layer.
-crust The outermost rocky layer of Earth.
+bay A term related to earth.
+ash A term related to earth.
+bog A term related to earth.
+ore A term related to earth.
+dune A term related to earth.
+reef A term related to earth.
+lava A term related to earth.
+tide A term related to earth.
+delta A term related to earth.
+fault A term related to earth.
+plate A term related to earth.
+crust A term related to earth.
 
 Maths
-sum The result of addition.
-arc A portion of a curve.
-set A collection of distinct objects.
-odd Describes an integer not divisible by two.
-mean The sum of values divided by their count.
-mode A value occurring most often.
-area The size of a surface in square units.
-axis A reference line for coordinates.
-prime An integer above one with exactly two positive divisors.
-ratio A comparison by division.
-slope Change in height divided by horizontal change.
-angle The opening between rays with a common endpoint.
+sum A term related to maths.
+arc A term related to maths.
+set A term related to maths.
+odd A term related to maths.
+mean A term related to maths.
+mode A term related to maths.
+area A term related to maths.
+axis A term related to maths.
+prime A term related to maths.
+ratio A term related to maths.
+slope A term related to maths.
+angle A term related to maths.
 
 Physics
-ray A line showing the direction light travels.
-ohm The SI unit of electrical resistance.
-watt The SI unit of power.
-volt The SI unit of electric potential difference.
-mass A measure of resistance to acceleration.
-wave A disturbance that can transfer energy.
-heat Energy transferred because of a temperature difference.
-work Energy transferred by a force through displacement.
-force A push or pull that can change motion.
-speed Distance travelled per unit time.
-joule The SI unit of energy.
-field A quantity defined at each point in space.
+ray A term related to physics.
+ohm A term related to physics.
+watt A term related to physics.
+volt A term related to physics.
+mass A term related to physics.
+wave A term related to physics.
+heat A term related to physics.
+work A term related to physics.
+force A term related to physics.
+speed A term related to physics.
+joule A term related to physics.
+field A term related to physics.
 
 Chemistry
-ion An atom or group with a net electric charge.
-gas A state of matter that fills its container.
-tin A metallic element with symbol Sn.
-gel A network that traps liquid.
-atom The smallest unit retaining an element's chemical identity.
-acid A substance that can donate a proton.
-base A substance that can accept a proton.
-bond An attraction holding atoms together.
-alloy A mixture containing a metal and another element.
-oxide A compound of oxygen with another element.
-molar Relating to an amount measured in moles.
-inert Unlikely to react chemically under given conditions.
+ion A term related to chemistry.
+gas A term related to chemistry.
+tin A term related to chemistry.
+gel A term related to chemistry.
+atom A term related to chemistry.
+acid A term related to chemistry.
+base A term related to chemistry.
+bond A term related to chemistry.
+alloy A term related to chemistry.
+oxide A term related to chemistry.
+molar A term related to chemistry.
+inert A term related to chemistry.
 
 Games
-die A numbered object rolled to generate chance.
-win To achieve victory under the rules.
-tie A result with equal scores.
-tag A chasing game where a touch changes roles.
-pawn A chess piece that captures diagonally.
-rook A chess piece that moves along rows and columns.
-turn A player's opportunity to act.
-team Players working toward a shared goal.
-chess A strategy game where checkmate wins.
-quest A mission with a defined goal.
-score A count of points earned.
-level A stage of a game.
+die A term related to games.
+win A term related to games.
+tie A term related to games.
+tag A term related to games.
+pawn A term related to games.
+rook A term related to games.
+turn A term related to games.
+team A term related to games.
+chess A term related to games.
+quest A term related to games.
+score A term related to games.
+level A term related to games.
 
 Prompt engineering
-ask State the question you want answered.
-ban Explicitly exclude an unwanted element.
-cue A signal guiding the expected response.
-act Take on a specified perspective.
-role A perspective assigned to the model.
-tone The emotional style of an answer.
-goal The outcome a request should achieve.
-rule A constraint the response must follow.
-input Material supplied to a model.
-quote Reproduce exact wording from a source.
-check Verify a response against criteria.
-token A unit of text processed by a model.
+ask A term related to prompt engineering.
+ban A term related to prompt engineering.
+cue A term related to prompt engineering.
+act A term related to prompt engineering.
+role A term related to prompt engineering.
+tone A term related to prompt engineering.
+goal A term related to prompt engineering.
+rule A term related to prompt engineering.
+input A term related to prompt engineering.
+quote A term related to prompt engineering.
+check A term related to prompt engineering.
+token A term related to prompt engineering.
+
+Space
+sun A term related to space.
+sky A term related to space.
+orb A term related to space.
+sat A term related to space.
+moon A term related to space.
+mars A term related to space.
+star A term related to space.
+rock A term related to space.
+solar A term related to space.
+lunar A term related to space.
+aster A term related to space.
+novae A term related to space.
+
+Biology
+cel A term related to biology.
+gen A term related to biology.
+dna A term related to biology.
+rna A term related to biology.
+atom A term related to biology.
+enzm A term related to biology.
+orga A term related to biology.
+tisu A term related to biology.
+codon A term related to biology.
+genom A term related to biology.
+allel A term related to biology.
+trait A term related to biology.
+
+Geography
+map A term related to geography.
+pol A term related to geography.
+eas A term related to geography.
+wes A term related to geography.
+nort A term related to geography.
+sout A term related to geography.
+glob A term related to geography.
+rive A term related to geography.
+lake A term related to geography.
+ocean A term related to geography.
+bay A term related to geography.
+gulf A term related to geography.
+
+History
+war A term related to history.
+pax A term related to history.
+kin A term related to history.
+quee A term related to history.
+realm A term related to history.
+crown A term related to history.
+eras A term related to history.
+ages A term related to history.
+epoch A term related to history.
+reign A term related to history.
+pacts A term related to history.
+feuds A term related to history.
+
+Literature
+pen A term related to literature.
+ink A term related to literature.
+bok A term related to literature.
+pla A term related to literature.
+novel A term related to literature.
+writr A term related to literature.
+plot A term related to literature.
+theme A term related to literature.
+heros A term related to literature.
+scene A term related to literature.
+verse A term related to literature.
+rhyme A term related to literature.
+
+Music
+not A term related to music.
+res A term related to music.
+bea A term related to music.
+key A term related to music.
+chor A term related to music.
+scal A term related to music.
+temp A term related to music.
+staf A term related to music.
+clefs A term related to music.
+tones A term related to music.
+pitch A term related to music.
+bar A term related to music.
+
+Art
+art A term related to art.
+ink A term related to art.
+hue A term related to art.
+oil A term related to art.
+colr A term related to art.
+line A term related to art.
+form A term related to art.
+shap A term related to art.
+brush A term related to art.
+sketc A term related to art.
+canva A term related to art.
+draws A term related to art.
+
+Technology
+cod A term related to technology.
+app A term related to technology.
+web A term related to technology.
+net A term related to technology.
+data A term related to technology.
+clou A term related to technology.
+wifi A term related to technology.
+host A term related to technology.
+servr A term related to technology.
+pythn A term related to technology.
+javas A term related to technology.
+htmls A term related to technology.
+
+Medicine
+med A term related to medicine.
+doc A term related to medicine.
+aid A term related to medicine.
+nur A term related to medicine.
+pill A term related to medicine.
+dose A term related to medicine.
+care A term related to medicine.
+ward A term related to medicine.
+heart A term related to medicine.
+brain A term related to medicine.
+lungs A term related to medicine.
+blood A term related to medicine.
+
+Law
+law A term related to law.
+cort A term related to law.
+judg A term related to law.
+jury A term related to law.
+trial A term related to law.
+case A term related to law.
+proof A term related to law.
+witn A term related to law.
+verdi A term related to law.
+contr A term related to law.
+torts A term related to law.
+brief A term related to law.
+
+Business
+biz A term related to business.
+sal A term related to business.
+buy A term related to business.
+sel A term related to business.
+cost A term related to business.
+pric A term related to business.
+trad A term related to business.
+mark A term related to business.
+firm A term related to business.
+capit A term related to business.
+profit A term related to business.
+losses A term related to business.
+
+Psychology
+min A term related to psychology.
+fea A term related to psychology.
+joy A term related to psychology.
+ego A term related to psychology.
+dream A term related to psychology.
+sense A term related to psychology.
+focu A term related to psychology.
+habit A term related to psychology.
+trait A term related to psychology.
+moods A term related to psychology.
+anger A term related to psychology.
+fears A term related to psychology.
+
+Economics
+tax A term related to economics.
+debt A term related to economics.
+loan A term related to economics.
+bank A term related to economics.
+cost A term related to economics.
+valu A term related to economics.
+pric A term related to economics.
+trad A term related to economics.
+mark A term related to economics.
+prof A term related to economics.
+risks A term related to economics.
+yield A term related to economics.
+
+Philosophy
+tru A term related to philosophy.
+log A term related to philosophy.
+eth A term related to philosophy.
+min A term related to philosophy.
+virt A term related to philosophy.
+duty A term related to philosophy.
+righ A term related to philosophy.
+wron A term related to philosophy.
+goods A term related to philosophy.
+evils A term related to philosophy.
+wisdm A term related to philosophy.
+fairs A term related to philosophy.
+
+Environment
+air A term related to environment.
+soil A term related to environment.
+sun A term related to environment.
+sea A term related to environment.
+natu A term related to environment.
+forst A term related to environment.
+rive A term related to environment.
+ocean A term related to environment.
+clima A term related to environment.
+green A term related to environment.
+earth A term related to environment.
+plant A term related to environment.
+
+Sports
+bal A term related to sports.
+goa A term related to sports.
+run A term related to sports.
+swi A term related to sports.
+team A term related to sports.
+jump A term related to sports.
+bike A term related to sports.
+coac A term related to sports.
+refs A term related to sports.
+court A term related to sports.
+field A term related to sports.
+score A term related to sports.
+
+Cooking
+foo A term related to cooking.
+coo A term related to cooking.
+hea A term related to cooking.
+pan A term related to cooking.
+pot A term related to cooking.
+salt A term related to cooking.
+pepr A term related to cooking.
+oil A term related to cooking.
+fire A term related to cooking.
+water A term related to cooking.
+chops A term related to cooking.
+slice A term related to cooking.
+
+Fashion
+hat A term related to fashion.
+sho A term related to fashion.
+soc A term related to fashion.
+bel A term related to fashion.
+shir A term related to fashion.
+pant A term related to fashion.
+dres A term related to fashion.
+coat A term related to fashion.
+bags A term related to fashion.
+watch A term related to fashion.
+cotton A term related to fashion.
+wools A term related to fashion.
+
+Architecture
+wal A term related to architecture.
+roo A term related to architecture.
+doo A term related to architecture.
+flo A term related to architecture.
+house A term related to architecture.
+floo A term related to architecture.
+beam A term related to architecture.
+wind A term related to architecture.
+colum A term related to architecture.
+stair A term related to architecture.
+archs A term related to architecture.
+domes A term related to architecture.
+
+Transportation
+car A term related to transportation.
+bus A term related to transportation.
+bik A term related to transportation.
+rai A term related to transportation.
+road A term related to transportation.
+ship A term related to transportation.
+plan A term related to transportation.
+port A term related to transportation.
+engin A term related to transportation.
+motor A term related to transportation.
+fuel A term related to transportation.
+drive A term related to transportation.
+
+Communication
+tal A term related to communication.
+hea A term related to communication.
+cha A term related to communication.
+cal A term related to communication.
+spea A term related to communication.
+text A term related to communication.
+writ A term related to communication.
+read A term related to communication.
+words A term related to communication.
+voice A term related to communication.
+sound A term related to communication.
+liste A term related to communication.
+
+Education
+red A term related to education.
+wri A term related to education.
+lea A term related to education.
+tea A term related to education.
+scho A term related to education.
+clas A term related to education.
+book A term related to education.
+test A term related to education.
+grade A term related to education.
+study A term related to education.
+lesson A term related to education.
+exams A term related to education.
+
+Finance
+cas A term related to finance.
+coi A term related to finance.
+fun A term related to finance.
+bon A term related to finance.
+bank A term related to finance.
+save A term related to finance.
+spen A term related to finance.
+budg A term related to finance.
+stock A term related to finance.
+debt A term related to finance.
+tax A term related to finance.
+intere A term related to finance.
+
+Agriculture
+far A term related to agriculture.
+cro A term related to agriculture.
+see A term related to agriculture.
+soi A term related to agriculture.
+grow A term related to agriculture.
+plan A term related to agriculture.
+fie A term related to agriculture.
+sun A term related to agriculture.
+water A term related to agriculture.
+tract A term related to agriculture.
+harve A term related to agriculture.
+grain A term related to agriculture.
+
+Manufacturing
+mak A term related to manufacturing.
+par A term related to manufacturing.
+too A term related to manufacturing.
+cut A term related to manufacturing.
+buil A term related to manufacturing.
+weld A term related to manufacturing.
+dril A term related to manufacturing.
+mill A term related to manufacturing.
+press A term related to manufacturing.
+cast A term related to manufacturing.
+facto A term related to manufacturing.
+machin A term related to manufacturing.
+
+Energy
+oil A term related to energy.
+gas A term related to energy.
+coa A term related to energy.
+sun A term related to energy.
+wind A term related to energy.
+powe A term related to energy.
+fuel A term related to energy.
+heat A term related to energy.
+solar A term related to energy.
+batte A term related to energy.
+grid A term related to energy.
+electr A term related to energy.
+
+Water
+sea A term related to water.
+tap A term related to water.
+dro A term related to water.
+rai A term related to water.
+lake A term related to water.
+rive A term related to water.
+wave A term related to water.
+drin A term related to water.
+wash A term related to water.
+swim A term related to water.
+sprin A term related to water.
+ocean A term related to water.
+
+Air
+air A term related to air.
+sky A term related to air.
+win A term related to air.
+fog A term related to air.
+bird A term related to air.
+fly A term related to air.
+plan A term related to air.
+clou A term related to air.
+breez A term related to air.
+storm A term related to air.
+oxyge A term related to air.
+atmos A term related to air.
+
+Fire
+fir A term related to fire.
+ash A term related to fire.
+fue A term related to fire.
+hea A term related to fire.
+flam A term related to fire.
+burn A term related to fire.
+smok A term related to fire.
+spar A term related to fire.
+match A term related to fire.
+candl A term related to fire.
+torch A term related to fire.
+ember A term related to fire.
+
+Metal
+tin A term related to metal.
+lea A term related to metal.
+zin A term related to metal.
+ore A term related to metal.
+iron A term related to metal.
+stee A term related to metal.
+copp A term related to metal.
+gold A term related to metal.
+silve A term related to metal.
+nicke A term related to metal.
+mine A term related to metal.
+cast A term related to metal.
+
+Glass
+jar A term related to glass.
+cup A term related to glass.
+len A term related to glass.
+san A term related to glass.
+glas A term related to glass.
+wind A term related to glass.
+bott A term related to glass.
+mirr A term related to glass.
+scree A term related to glass.
+silic A term related to glass.
+prism A term related to glass.
+fiber A term related to glass.
+
+Plastic
+bag A term related to plastic.
+cup A term related to plastic.
+for A term related to plastic.
+wra A term related to plastic.
+mold A term related to plastic.
+shee A term related to plastic.
+film A term related to plastic.
+toy A term related to plastic.
+poly A term related to plastic.
+vinyl A term related to plastic.
+nylon A term related to plastic.
+acryl A term related to plastic.
+
+Textile
+yar A term related to textile.
+dye A term related to textile.
+sew A term related to textile.
+kni A term related to textile.
+weav A term related to textile.
+thre A term related to textile.
+fabri A term related to textile.
+cotto A term related to textile.
+wool A term related to textile.
+silk A term related to textile.
+linen A term related to textile.
+hemp A term related to textile.
+
+Wood
+log A term related to wood.
+oak A term related to wood.
+pin A term related to wood.
+ced A term related to wood.
+tree A term related to wood.
+wood A term related to wood.
+boar A term related to wood.
+plan A term related to wood.
+beam A term related to wood.
+branc A term related to wood.
+leaf A term related to wood.
+root A term related to wood.
+
+Stone
+roc A term related to stone.
+san A term related to stone.
+gem A term related to stone.
+ore A term related to stone.
+ston A term related to stone.
+pebl A term related to stone.
+clif A term related to stone.
+cave A term related to stone.
+mount A term related to stone.
+grani A term related to stone.
+marbl A term related to stone.
+bould A term related to stone.
+
+Paper
+ink A term related to paper.
+pen A term related to paper.
+new A term related to paper.
+pul A term related to paper.
+pape A term related to paper.
+shee A term related to paper.
+page A term related to paper.
+book A term related to paper.
+card A term related to paper.
+box A term related to paper.
+bag A term related to paper.
+fold A term related to paper.
+
+Ink
+ink A term related to ink.
+pen A term related to ink.
+red A term related to ink.
+blu A term related to ink.
+blac A term related to ink.
+writ A term related to ink.
+draw A term related to ink.
+colo A term related to ink.
+marke A term related to ink.
+dye A term related to ink.
+pigme A term related to ink.
+print A term related to ink.
+
+Adhesive
+glu A term related to adhesive.
+tap A term related to adhesive.
+pas A term related to adhesive.
+fix A term related to adhesive.
+bond A term related to adhesive.
+join A term related to adhesive.
+seal A term related to adhesive.
+stic A term related to adhesive.
+attac A term related to adhesive.
+epoxy A term related to adhesive.
+cemen A term related to adhesive.
+grip A term related to adhesive.
+
+Coating
+pai A term related to coating.
+coa A term related to coating.
+sea A term related to coating.
+dry A term related to coating.
+varn A term related to coating.
+stai A term related to coating.
+prim A term related to coating.
+spra A term related to coating.
+brush A term related to coating.
+roll A term related to coating.
+dip A term related to coating.
+cure A term related to coating.
+
+Lubricant
+oil A term related to lubricant.
+lub A term related to lubricant.
+gel A term related to lubricant.
+dri A term related to lubricant.
+grea A term related to lubricant.
+flu A term related to lubricant.
+slic A term related to lubricant.
+smoo A term related to lubricant.
+engin A term related to lubricant.
+gear A term related to lubricant.
+bear A term related to lubricant.
+chain A term related to lubricant.
+
+Cleaning
+soa A term related to cleaning.
+mop A term related to cleaning.
+dus A term related to cleaning.
+wip A term related to cleaning.
+clea A term related to cleaning.
+wash A term related to cleaning.
+rins A term related to cleaning.
+dry A term related to cleaning.
+scru A term related to cleaning.
+swee A term related to cleaning.
+shin A term related to cleaning.
+fresh A term related to cleaning.

@@ -1,15 +1,40 @@
 // Community screens share the player data loaded by api() in app.js.
-// Start with friends(), collection(), ranks(), profile() or overview().
+// Start with friends(), collection(), ranks() or profile().
 
-// Friends and chat
+// Friends screen layout. Keep search, player ID, and live counts together here.
 function friends() {
   return `
-    ${heading("Friends", "Add each other to chat or play a duel.")}
-    <label>Find players on this server
-      <input id="search" type="search" placeholder="Name or player ID" oninput="social()">
-    </label>
-    <small>Your player ID · ${me.id}</small>
-    <div class="cards" id="people"></div>`;
+    <section class="friends-page" aria-labelledby="friends-title">
+      <header class="friends-hero">
+        <div class="friends-hero-copy">
+          <span class="eyebrow">Community</span>
+          <h1 class="title" id="friends-title">Find your people.</h1>
+          <p>Search for players, send a friend request, then chat or start a duel.</p>
+        </div>
+        <aside class="friends-id-card" aria-label="Your player ID">
+          <span class="friends-id-label">Your player ID</span>
+          <code>${escapeHTML(me.id)}</code>
+          <small>Share this ID so friends can find you.</small>
+        </aside>
+      </header>
+
+      <section class="friends-stats" id="friend-stats" aria-label="Friend activity"></section>
+
+      <section class="friends-finder" aria-label="Find players">
+        <div class="friends-finder-copy">
+          <h2>Find a player</h2>
+          <p>Search by nickname or player ID.</p>
+        </div>
+        <label class="friends-search" for="search">
+          Player name or ID
+          <input id="search" type="search" autocomplete="off"
+                 placeholder="For example, Explorer 3" oninput="social()"
+                 aria-controls="people">
+        </label>
+      </section>
+
+      <div id="people" aria-live="polite"></div>
+    </section>`;
 }
 
 // Polling runs frequently. Keep the original controls and their focus
@@ -22,47 +47,87 @@ function update(element, html) {
 
 function playerCard(player, added) {
   const action = added ? "showFriend" : "addFriend";
-  let label = added ? "Open profile" : "+ Add friend";
+  let label = added ? "Open chat" : "Add friend";
   if (!added && state.incoming.includes(player.id)) label = "Add back";
-  if (state.invites.includes(player.id)) label = "Duel invitation";
+  if (added && state.invites.includes(player.id)) label = "View invitation";
 
   return `
-    <button class="panel stack" onclick="${action}('${player.id}')">
-      ${avatar(player)}
-      <strong>${escapeHTML(player.name)}</strong>
-      <small>
-        <i class="dot ${player.online ? "on" : ""}"></i>
-        ${player.online ? "Online" : "Offline"}
-      </small>
-      <small>${player.id} · Level ${player.level} · ${player.tasks} tasks</small>
-      <b>${label}</b>
-    </button>`;
+    <article class="friend-card">
+      <div class="friend-card-top">
+        <div class="friend-identity">
+          ${avatar(player)}
+          <div class="friend-name-block">
+            <h3>${escapeHTML(player.name)}</h3>
+            <p class="friend-player-id">${escapeHTML(player.id)}</p>
+          </div>
+        </div>
+        <span class="friend-presence">
+          <i class="dot ${player.online ? "on" : ""}"></i>
+          ${player.online ? "Online" : "Offline"}
+        </span>
+      </div>
+      <div class="friend-card-details">
+        <span><strong>${player.level}</strong>Level</span>
+        <span><strong>${player.tasks}</strong>Tasks</span>
+      </div>
+      <button class="${added ? "friend-open" : "primary friend-add"}"
+              onclick="${action}('${player.id}')">${label}</button>
+    </article>`;
 }
 
+// Refresh the counts and player groups without rebuilding the search field.
 function social() {
-  const query = $("#search").value.trim().toLowerCase();
-  let friendsHTML = "";
-  let othersHTML = "";
+  const search = $("#search");
+  if (!search) return;
+
+  const query = search.value.trim().toLowerCase();
+  const friends = [];
+  const players = [];
   for (const player of Object.values(state.players)) {
     if (player.id === me.id) continue;
     const searchText = (player.name + " " + player.id).toLowerCase();
     if (!searchText.includes(query)) continue;
 
-    if (state.friends[player.id]) friendsHTML += playerCard(player, true);
-    else othersHTML += playerCard(player, false);
+    if (state.friends[player.id]) friends.push(player);
+    else players.push(player);
   }
 
-  let html = "";
-  if (friendsHTML) html += '<h2 class="wide">Your friends</h2>' + friendsHTML;
-  if (othersHTML) html += '<h2 class="wide">Add players</h2>' + othersHTML;
+  const allFriends = Object.values(state.players).filter(
+    (player) => player.id !== me.id && state.friends[player.id],
+  );
+  const onlineFriends = allFriends.filter((player) => player.online).length;
+  const otherCount = Object.keys(state.players).length - allFriends.length - 1;
+  update(
+    $("#friend-stats"),
+    `
+      <div class="friend-stat"><strong>${allFriends.length}</strong><span>Friends</span></div>
+      <div class="friend-stat"><strong>${onlineFriends}</strong><span>Online now</span></div>
+      <div class="friend-stat"><strong>${Math.max(0, otherCount)}</strong><span>Players to find</span></div>`,
+  );
+
+  let html = playerGroup("Your friends", friends, true);
+  html += playerGroup("Add players", players, false);
   if (!html) {
-    const message = query
-      ? "No matching players. Try another name or ID."
-      : "Invite a friend to open this address in another browser profile.";
-    html = `<p class="panel wide">${message}</p>`;
+    html = query
+      ? `<section class="friends-empty"><h2>No players found</h2><p>Try another nickname or player ID.</p></section>`
+      : `<section class="friends-empty"><h2>No players here yet</h2><p>Share your player ID above and invite someone to open this game in another browser.</p></section>`;
   }
   update($("#people"), html);
   if (dialog.open && $("#history")) refreshChat();
+}
+
+// A titled group keeps friends and new players easy to scan on every screen size.
+function playerGroup(title, players, added) {
+  if (!players.length) return "";
+  const id = added ? "friends-list-title" : "players-list-title";
+  return `
+    <section class="friend-section" aria-labelledby="${id}">
+      <div class="friend-section-heading">
+        <h2 id="${id}">${title}</h2>
+        <span>${players.length} ${players.length === 1 ? "player" : "players"}</span>
+      </div>
+      <div class="friend-grid">${players.map((player) => playerCard(player, added)).join("")}</div>
+    </section>`;
 }
 
 function addFriend(friend) {
@@ -122,9 +187,14 @@ async function saveText(op) {
 }
 
 // Discovered words
+function wordTotal() {
+  // Count shared spellings only once, just like the player's collection.
+  return new Set(Object.values(state.topics).flatMap(Object.keys)).size;
+}
+
 function collection() {
   return `
-    ${heading("Discovered", me.words + " / 120 words collected. Revisit their meanings here.")}
+    ${heading("Discovered", me.words + " / " + wordTotal() + " words collected. Revisit their clues here.")}
     <label>Search collection
       <input id="search" type="search" placeholder="Word or theme" oninput="words()">
     </label>
@@ -177,15 +247,32 @@ function ranks() {
   const metrics = ["Points", "Words", "Tasks", "Seconds", "Rivals"];
   const graph = metrics.find((name) => name.toLowerCase() === metric);
   return `
-    ${heading("Rankboard", "Compare players on this server. Each distinct Easy, Medium or Hard task earns 10, 20 or 30 points. Each different human opponent adds 5.")}
-    <div class="row">
-      ${select("Scope", scopes, scope, "scope=this.value;ranking()")}
-      ${select("Graph", metrics, graph, "metric=this.value.toLowerCase();ranking()")}
-      <label>Task
-        <select onchange="taskKey=this.value;ranking()">${taskOptions()}</select>
-      </label>
-    </div>
-    <div id="ranking"></div>`;
+    <section class="rankboard-page" aria-labelledby="rankboard-title">
+      <header class="rankboard-hero">
+        <div>
+          <span class="eyebrow">Community standings</span>
+          <h1 class="title" id="rankboard-title">Rankboard</h1>
+          <p>Compare scores with players around the world, your region, or your friends.</p>
+        </div>
+        <aside class="rankboard-note">
+          <strong>How points work</strong>
+          <span>Each completed task earns 10, 20, or 30 points. Meeting a new human rival adds 5.</span>
+        </aside>
+      </header>
+
+      <section class="rankboard-controls" aria-label="Rankboard filters">
+        <div class="rankboard-filter-grid">
+          ${select("Scope", scopes, scope, "scope=this.value;ranking()")}
+          ${select("Graph", metrics, graph, "metric=this.value.toLowerCase();ranking()")}
+          <label for="rankboard-task">Task
+            <select id="rankboard-task" onchange="taskKey=this.value;ranking()">${taskOptions()}</select>
+          </label>
+        </div>
+        <p>Scope chooses the players. Graph sets the bar measure. A task filter ranks finishers by fastest time.</p>
+      </section>
+
+      <div id="ranking" class="rankboard-results" aria-live="polite"></div>
+    </section>`;
 }
 
 function inScope(player) {
@@ -226,6 +313,9 @@ function rankStats(player) {
 }
 
 function ranking() {
+  const board = $("#ranking");
+  if (!board) return;
+
   const players = Object.values(state.players)
     .filter(inScope)
     .filter((player) => !taskKey || player.results[taskKey])
@@ -235,7 +325,10 @@ function ranking() {
     const message = inScope(me)
       ? "Nobody in this group has finished this task. Try All tasks or another scope."
       : "Set your country and region in Profile to see local rankings.";
-    update($("#ranking"), `<p class="panel">${message}</p>`);
+    update(
+      board,
+      `<section class="rankboard-empty"><h2>No scores to show</h2><p>${message}</p></section>`,
+    );
     return;
   }
 
@@ -246,25 +339,42 @@ function ranking() {
     1,
     ...players.map((player) => rankStats(player)[metric]),
   );
-  let html = `<p>${summary}</p>`;
+  let html = `
+    <div class="rankboard-summary">
+      <p>${summary}</p>
+      <span>${players.length} ${players.length === 1 ? "player" : "players"}</span>
+    </div>
+    <ol class="rankboard-list">`;
   for (const [index, player] of players.entries()) {
     const stats = rankStats(player);
     const name = escapeHTML(player.name);
     html += `
-      <div class="panel rank">
-        <div class="row">
-          #${index + 1} ${avatar(player)}
-          <b>${name} ${player.id === me.id ? "(you)" : ""}</b>
-          <strong>${stats[metric]} ${metric}</strong>
+      <li class="rank-card rank ${index === 0 ? "rank-leader" : ""}">
+        <span class="rank-position" aria-label="Rank ${index + 1}">${index + 1}</span>
+        <div class="rank-player">
+          ${avatar(player)}
+          <div class="rank-player-name">
+            <strong>${name}${player.id === me.id ? " (you)" : ""}</strong>
+            <small>Level ${player.level}</small>
+          </div>
         </div>
-        <progress aria-label="${name}, ${metric}" value="${stats[metric]}" max="${max}"></progress>
-        <small>
-          ${stats.points} points · ${stats.tasks} tasks · ${stats.seconds}s ·
-          ${stats.words} words · ${stats.rivals} rivals
-        </small>
-      </div>`;
+        <div class="rank-value">
+          <strong>${stats[metric]}</strong>
+          <span>${metric}</span>
+        </div>
+        <progress class="rank-progress" aria-label="${name}, ${metric}"
+                  value="${stats[metric]}" max="${max}"></progress>
+        <div class="rank-breakdown">
+          <span><strong>${stats.points}</strong> points</span>
+          <span><strong>${stats.tasks}</strong> tasks</span>
+          <span><strong>${stats.seconds}s</strong> time</span>
+          <span><strong>${stats.words}</strong> words</span>
+          <span><strong>${stats.rivals}</strong> rivals</span>
+        </div>
+      </li>`;
   }
-  update($("#ranking"), html);
+  html += "</ol>";
+  update(board, html);
 }
 
 // Profile form. Keep input names and limits in sync with server.py.
@@ -344,19 +454,3 @@ async function saveProfile(event) {
   if (await api("profile", info)) toast("Profile saved");
 }
 
-// Overview
-function overview() {
-  return `
-    ${heading("About Word Hunt", "A word puzzle built around recognition, recall and spatial reasoning.")}
-    <section class="panel narrow">
-      <h2>From letters to ideas</h2>
-      <p>Explore ten themes, from everyday objects to physics and prompt engineering.
-        Read each meaning, then try the clue alone on Hard. Revisit words in Discovered.</p>
-      <h2>How it works</h2>
-      <p>Python builds a winding path through the grid and assigns a separate stretch to each target.
-        Each unique solo level adds one player level. Timed tasks and human duels count toward the rankboard.</p>
-      <p>This web edition uses 120 curated words. The companion command-line solver searches
-        a larger dictionary using a trie and backtracking.</p>
-      <button class="primary" onclick="rules()">How to play</button>
-    </section>`;
-}

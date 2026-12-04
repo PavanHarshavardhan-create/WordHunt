@@ -220,7 +220,6 @@ function navigation() {
     "Rankboard",
     "Discovered",
     "Friends",
-    "Overview",
   ];
   const buttons = links.map((name) => {
     const current = name === page ? 'aria-current="page"' : "";
@@ -256,7 +255,6 @@ function render() {
     Tasks: tasks,
     Rankboard: ranks,
     Discovered: collection,
-    Overview: overview,
     Profile: profile,
     "Solo journey": journey,
     "Create new": create,
@@ -288,18 +286,19 @@ function render() {
 // The main button continues the 4 × 4 journey. The map lets you choose other sizes.
 function dashboard() {
   const cleared = soloCleared(4);
-  const next = Math.min(cleared + 1, 100);
+  const total = soloTotal();
+  const next = Math.min(cleared + 1, total);
   const worldIndex = Math.floor((next - 1) / 10);
-  const action = cleared === 100 ? "Replay" : "Play";
+  const action = cleared === total ? "Replay" : "Play";
   return `
     <section class="hero">
       <div class="hero-copy">
         <span class="eyebrow">${icon("compass")} World ${worldIndex + 1} · ${topics[worldIndex]}</span>
         <h1>Solo journey</h1>
-        <p>Trace hidden words across 10 worlds.</p>
+        <p>Trace hidden words across ${topics.length} worlds.</p>
         <div class="trail-progress">
-          <progress aria-label="Solo levels cleared" max="100" value="${cleared}"></progress>
-          <span>${cleared} / 100 levels · 4×4</span>
+          <progress aria-label="Solo levels cleared" max="${total}" value="${cleared}"></progress>
+          <span>${cleared} / ${total} levels · 4×4</span>
         </div>
         <div class="row">
           <button class="primary" onclick="api('solo', {n:4, number:${next}})">
@@ -375,13 +374,38 @@ function taskCard(topic, index, variant) {
   const record = state.records[key];
   const best = state.best[key] || 0;
   const total = targetCount(n, grade);
+  const searchText = (topic + " " + grade + " " + (variant + 1)).toLowerCase();
   return `
-    <button class="panel task" onclick="api('task', {n, difficulty:grade, theme:${index}, variant:${variant}})">
-      <small>${grade} · Hunt ${variant + 1}</small>
-      <strong>${themes[index]} ${topic}</strong>
-      Best ${best} / ${total} ${record ? "✓ " + record.seconds + "s" : ""}
-      <progress value="${best}" max="${total}" aria-label="Best attempt"></progress>
+    <button class="task-card task ${record ? "task-complete" : ""}"
+            data-search="${escapeHTML(searchText)}"
+            onclick="api('task', {n, difficulty:grade, theme:${index}, variant:${variant}})">
+      <span class="task-card-kicker">${grade} · Hunt ${variant + 1}</span>
+      <strong>${themes[index] || ""} ${escapeHTML(topic)}</strong>
+      <span class="task-target-count">${total} targets</span>
+      <div class="task-card-progress">
+        <progress value="${best}" max="${total}"
+                  aria-label="Best result for ${escapeHTML(topic)} hunt ${variant + 1}"></progress>
+        <small>${record ? `${best} / ${total} best · ${record.seconds}s` : "Not attempted yet"}</small>
+      </div>
+      <span class="task-card-action">${record ? "Play again" : "Start hunt"}</span>
     </button>`;
+}
+
+// Search only hides cards; changing board size or difficulty rebuilds them.
+function filterTasks() {
+  const search = $("#task-search");
+  if (!search) return;
+
+  const query = search.value.trim().toLowerCase();
+  let visible = 0;
+  for (const card of all(".task-card")) {
+    const matches = card.dataset.search.includes(query);
+    card.hidden = !matches;
+    if (matches) visible++;
+  }
+
+  $("#task-results").textContent = `${visible} ${visible === 1 ? "hunt" : "hunts"}`;
+  $("#task-empty").hidden = visible !== 0;
 }
 
 function tasks() {
@@ -391,13 +415,46 @@ function tasks() {
       cards.push(taskCard(topic, index, variant));
     }
   });
+  const totalTasks = topics.length * 27;
   return `
-    ${heading("Timed tasks", "Find every target before time runs out. Hard tasks give you meanings instead of words.")}
-    <div class="row filters">
-      ${size()} ${difficulty()}
-      <span>${targetCount(n, grade)} targets · ${me.tasks} / 270 cleared</span>
-    </div>
-    <div class="cards tasks">${cards.join("")}</div>`;
+    <section class="tasks-page" aria-labelledby="tasks-title">
+      <header class="tasks-hero">
+        <div class="tasks-hero-copy">
+          <span class="eyebrow">Practice mode</span>
+          <h1 class="title" id="tasks-title">Timed tasks</h1>
+          <p>Choose a world and race the clock. Hard mode gives meanings instead of target words.</p>
+        </div>
+        <div class="tasks-progress-card">
+          <span>Journey practice</span>
+          <strong>${me.tasks}</strong>
+          <small>of ${totalTasks} tasks completed</small>
+          <progress value="${Math.min(me.tasks, totalTasks)}" max="${totalTasks}"
+                    aria-label="${me.tasks} of ${totalTasks} tasks completed"></progress>
+        </div>
+      </header>
+
+      <section class="tasks-filters" aria-label="Choose task settings">
+        <div class="tasks-filter-grid">
+          ${size()}
+          ${difficulty()}
+          <label for="task-search">Search worlds
+            <input id="task-search" type="search" autocomplete="off"
+                   placeholder="World name or hunt number" oninput="filterTasks()">
+          </label>
+        </div>
+        <p>Each hunt has ${targetCount(n, grade)} targets. Choose a card to start.</p>
+      </section>
+
+      <div class="task-list-heading">
+        <h2>Choose a hunt</h2>
+        <span id="task-results" aria-live="polite">${cards.length} hunts</span>
+      </div>
+      <div class="tasks-empty" id="task-empty" hidden>
+        <h3>No matching worlds</h3>
+        <p>Try another world name or hunt number.</p>
+      </div>
+      <div class="cards tasks task-grid">${cards.join("")}</div>
+    </section>`;
 }
 
 function create() {

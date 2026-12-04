@@ -32,15 +32,14 @@ A drag submits on release. With taps, press Submit. Step back one tile to undo o
 | Screen | What the player can do |
 | --- | --- |
 | Dashboard | Continue the 4 × 4 Solo journey or open View map to choose another size. Choose other modes, inspect progress, toggle sound and read the rules. |
-| Solo journey | Play 100 sequential levels for each of 4 × 4, 6 × 6 and 9 × 9. Each size has its own unlock sequence. |
-| Tasks | Choose a size and difficulty. Ten topics × three variants × three difficulties gives 90 tasks per size and 270 in total. Cards show the best target count and fastest successful time. |
+| Solo journey | Preview 51 illustrated worlds, each with ten levels. The 4 × 4, 6 × 6 and 9 × 9 boards each have their own 510-level unlock sequence. |
+| Tasks | Choose a board and difficulty, then search by world name or hunt number. Cards show target count, best result and completion state. |
 | Create new | Choose topic, size, difficulty and exact target count. The server generates a fresh timed practice board. |
 | Multiplayer | Queue for another player or choose a paced bot. Opponents see word totals and discovered words. |
 | Friends | Search by name or ID, add each other, see presence and progress, exchange messages, keep private notes and invite each other to play. |
-| Rankboard | Compare points, discoveries, completed tasks, times or opponents. Filter by world, country, region, friends or specific task. |
+| Rankboard | Compare points, discoveries, completed tasks, times or opponents. Filter by world, country, region, friends or a specific task. |
 | Discovered | Search unique collected words by spelling or theme and review their meanings. |
 | Profile | Choose one of eight avatars, edit nickname, hobbies and location, and inspect 91 days of board completions. |
-| Overview | Read the project’s purpose, learning suggestions and game rules. |
 
 ## What runs where?
 
@@ -51,12 +50,13 @@ The browser draws the interface. Python owns the rules and clock. SQLite stores 
 | `web/index.html` | Loads the page shell, local stylesheets and scripts in order. |
 | `web/app.js` | Navigation, dashboard, game setup, requests to the server, polling and optional sound. |
 | `web/style.css` | Shared colors, fonts, navigation, controls and responsive layouts. |
+| `web/friends.css`, `web/tasks.css`, `web/rankboard.css` | Screen-specific layouts, cards, filters and responsive states. |
 | `web/journey.js`, `web/journey.css` | Solo map, level buttons, artwork selection and scrolling. |
 | `web/board.js`, `web/board.css` | Tile input, timer, clues, hints and match results. |
-| `web/community.js` | Friends, chat, collected words, rankings, profile and project overview. |
+| `web/community.js` | Friends, chat, collected words, rankings and profile. |
 | `web/images/`, `web/mark.svg` | Local WebP illustrations and the Word Hunt logo. |
 | `web/icons.js` | Local subset of Lucide icon shapes. |
-| `vocabulary.txt` | Ten topics with 12 distinct words and short definitions each. |
+| `vocabulary.txt` | 51 topics with 12 targets each. The current draft uses generic topic clues. |
 | `game.py` | Board construction, neighbour checks, target validation and duel difficulty schedule. |
 | `server.py` | HTTP, guest sessions, SQLite transactions, progression, scoring, social features and matches. |
 | `tests/test_game.py`, `tests/browser.cjs` | Rule tests and an optional two-browser walkthrough. |
@@ -90,6 +90,8 @@ The local *UI and Design Reference Catalog* recommends keeping one consistent st
 
 The world scenes are original AI-generated artwork. Each topic has two WebP files in `web/images/`. HTML `picture` selects the tall image at widths up to 740 pixels and the wide image above that. The browser can defer loading distant worlds.
 
+To replace a background, find the topic in `scenes` in `web/journey.js`. For example, World 11 (Space) uses `space2.webp` and `space2-tall.webp`. Replace both images, then reload and choose Space in the World dropdown. Keep the topics in their original order because saved level numbers depend on that order.
+
 The dashed SVG trail and level buttons use the same percentage coordinates. The avatar marks the current level, a star marks a cleared level, a lock marks a future level and a crown marks the Hard finale. **World** previews a chapter. **Level** returns to the current stop. The illustrations and trail stay still.
 
 The page reads the system's reduced-motion preference at startup. Players can pause animations in **How to play**. Motion is used for feedback and scrolling, with no effect on the timer or game rules. SVG lines connect selected cells. Optional notes come from Web Audio, so there are no sound files to download.
@@ -121,11 +123,11 @@ With B cells, each shuffle step can scan or reverse O(B) cells and there are O(B
 | 6 × 6 | 4 targets | 6 targets | 8 targets |
 | 9 × 9 | 6 targets | 9 targets | 12 targets |
 
-Each solo chapter has four Easy levels, five Medium levels and a Hard finale. After a finale, the results screen offers a button to enter the next topic. The final chapter ends the journey for that size. Topics are Everyday, Community, Animals, Mammals, Earth, Maths, Physics, Chemistry, Games and Prompt engineering.
+Each world has four Easy levels, five Medium levels and a Hard finale. Level 101 starts World 11 (Space). Level 510 ends World 51 (Cleaning) and finishes the journey for that size.
 
 Easy and Medium show spellings and definitions. Hard hides each spelling behind dots until it is found. Solo is untimed. A task’s allowance is the number of board cells plus the total target letters multiplied by 6, 5 or 4 seconds for Easy, Medium or Hard. RAIN and CUP on Easy get 16 + 7 × 6 = 58 seconds. These are design settings. Automated checks establish consistency and solvability. Human playtesting is needed to establish comfort and fairness.
 
-- **Player level** counts unique solo clears across sizes, up to 300.
+- **Player level** counts unique solo clears across sizes, up to 1,530.
 - **Activity** counts successful solo, custom and task runs, including replays. The streak counts consecutive active dates ending today or yesterday in the browser’s local time.
 - **Discoveries** count unique words from accepted traces, even when a board is abandoned.
 - **Rank points** award 10, 20 or 30 per unique completed task, plus 5 per distinct human rival after a duel. Replaying can improve a time. Bots and custom boards earn no points.
@@ -156,7 +158,7 @@ The default database is `output/players.sqlite`. A random HttpOnly, SameSite=Str
 
 ## Verification
 
-Run `python -m unittest discover -s tests -v`. The suite includes 40 existing solver tests and eight web-game tests. Loops inside the tests solve all 300 levels and all 270 tasks, check all 120 words per size, and exercise custom capacity, alternate routes, timeouts, replay scoring, duels, bot pacing and privacy.
+Run `python -m unittest discover -s tests -v`. The tests solve every solo level and task, check vocabulary coverage per size, and exercise custom capacity, alternate routes, timeouts, replay scoring, duels, bot pacing and privacy.
 
 For the optional Edge walkthrough, start `python server.py --port 8134 --db tmp/browser-test.sqlite` in one terminal. In a second PowerShell terminal at the project root run the following. Only the first installation needs internet.
 
@@ -172,7 +174,7 @@ The script uses separate guest contexts, desktop and phone viewports, mouse drag
 
 **Why keep the original solver?** The command-line project answers “Which dictionary words exist on this 4 × 4 board?” It uses a trie to stop exploring prefixes that cannot form words, and backtracking to explore neighbours. The web game answers “Can every themed target be found on separate tiles?” It constructs the answers first. The two programs share the puzzle concept and have separate algorithms.
 
-**Are there 570 different words?** There are 570 fixed puzzles and 120 distinct words. Repetition lets the same term appear in a new position or as a definition clue. The vocabulary is curated and limited to 3–5 letters.
+**Does every world introduce 12 new words?** Some spellings recur across topics. Discovered counts a spelling once. Targets are 3–6 letters long.
 
 **Is the bot AI?** It uses a deterministic pace and the known targets. It gives a predictable practice opponent. It does not learn or simulate human reasoning.
 

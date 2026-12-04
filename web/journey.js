@@ -2,6 +2,7 @@
    The app calls journey() to draw the map and focusLevel(false) to position it. */
 
 // Match each topic from the server to a pair of WebP files in images/.
+// For example, Space uses space2.webp on desktop and space2-tall.webp on phones.
 const scenes = {
   Everyday: "breakfast",
   Community: "town",
@@ -13,6 +14,47 @@ const scenes = {
   Chemistry: "lab",
   Games: "chess",
   "Prompt engineering": "studio",
+  Space: "space2",
+  Biology: "cell",
+  Geography: "world",
+  History: "ancient",
+  Literature: "book",
+  Music: "notes",
+  Art: "painting",
+  Technology: "circuit",
+  Medicine: "hospital",
+  Law: "gavel",
+  Business: "building",
+  Psychology: "mind",
+  Economics: "money",
+  Philosophy: "thought",
+  Environment: "nature",
+  Sports: "ball",
+  Cooking: "pot",
+  Fashion: "dress",
+  Architecture: "blueprint",
+  Transportation: "car",
+  Communication: "talk",
+  Education: "school",
+  Finance: "bank",
+  Agriculture: "farm",
+  Manufacturing: "factory",
+  Energy: "power",
+  Water: "ocean",
+  Air: "wind",
+  Fire: "flame",
+  Metal: "gear",
+  Glass: "window",
+  Plastic: "plastic",
+  Textile: "fabric",
+  Wood: "tree",
+  Stone: "rock",
+  Paper: "paper",
+  Ink: "pen",
+  Adhesive: "glue",
+  Coating: "paint",
+  Lubricant: "oil-can",
+  Cleaning: "soap",
 };
 
 // Move a level and its trail together by editing [left %, top %].
@@ -37,9 +79,15 @@ function soloCleared(boardSize) {
     .length;
 }
 
+// Each topic is a world with ten levels. Save keys always use level numbers.
+function soloTotal() {
+  return topics.length * stops.length;
+}
+
 function journey() {
   const cleared = soloCleared(n);
-  const current = Math.min(cleared + 1, 100);
+  const total = soloTotal();
+  const current = Math.min(cleared + 1, total);
   const options = topics.map(
     (topic, i) => `<option>${i + 1}. ${topic}</option>`,
   );
@@ -53,9 +101,9 @@ function journey() {
           ${options.join("")}
         </select>
       </label>
-      <div class="map-total">${icon("star")} <b>${cleared} / 100</b> <span>cleared</span></div>
+      <div class="map-total">${icon("star")} <b>${cleared} / ${total}</b> <span>levels cleared</span></div>
       <button class="primary" onclick="focusLevel(true)">
-        ${icon("target")} ${cleared === 100 ? "Final level" : "Level " + current}
+        ${icon("target")} ${cleared === total ? "Final level" : "Level " + current}
       </button>
     </div>
     <div id="worlds">${maps.join("")}</div>`;
@@ -128,9 +176,10 @@ function worldTop(section) {
 }
 
 function jumpWorld(index) {
+  // Jump directly so previewing a distant world doesn't load every scene en route.
   window.scrollTo({
     top: worldTop($("#world-" + index)),
-    behavior: motion ? "smooth" : "instant",
+    behavior: "instant",
   });
 }
 

@@ -63,7 +63,7 @@ function tileButton(letter, index) {
 
 function gameResult(hunt, level) {
   const titles = {
-    complete: level === 100 ? "Journey complete!" : "Hunt complete!",
+    complete: level === soloTotal() ? "Journey complete!" : "Hunt complete!",
     timeout: "Time’s up",
     win: "Duel won!",
     loss: "Duel lost",
@@ -72,7 +72,7 @@ function gameResult(hunt, level) {
   if (hunt.mode === "task") titles.complete = "Task complete!";
 
   let nextButton = "";
-  if (level && level < 100 && hunt.status === "complete") {
+  if (level && level < soloTotal() && hunt.status === "complete") {
     const newWorld = level % 10 === 0;
     const label = newWorld ? "Enter " + topics[level / 10] : "Next level";
     nextButton = `<button class="primary" onclick="advance(${level + 1})">${label}</button>`;
@@ -111,10 +111,12 @@ async function advance(number) {
 
 // Discovered words and duel results can span several topics.
 function definition(word, label = word) {
-  const topic = Object.values(state.topics).find((list) =>
-    Object.hasOwn(list, word),
-  );
-  return `<div class="definition"><strong>${label}</strong>${topic[word]}</div>`;
+  // A word can have a different meaning in each world.
+  const boardTopic = state.game?.board.topic;
+  const savedTopic = state.words[word];
+  const meaning =
+    state.topics[boardTopic]?.[word] ?? state.topics[savedTopic]?.[word];
+  return `<div class="definition"><strong>${label}</strong>${meaning ?? "No clue available."}</div>`;
 }
 
 function definitions(words) {
@@ -224,7 +226,7 @@ function pick(index) {
   if (index === path.at(-2)) {
     path.pop();
   } else {
-    if (path.length >= 5 || path.includes(index)) return;
+    if (path.length >= 6 || path.includes(index)) return;
     if (last !== undefined) {
       const rows = Math.abs(Math.floor(index / n) - Math.floor(last / n));
       const columns = Math.abs((index % n) - (last % n));

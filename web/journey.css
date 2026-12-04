@@ -1,4 +1,4 @@
-/* The controls stay visible while you scroll through the ten worlds. */
+/* The controls stay visible while you scroll through the worlds. */
 .map-tools {
   position: sticky;
   top: 0;
@@ -233,6 +233,13 @@
 
   .route {
     inset: 0;
+  }
+
+  /* Leave room for three-digit levels on the smallest buttons. */
+  .stop-badge {
+    width: 1.25rem;
+    height: 1.25rem;
+    bottom: -0.55rem;
   }
 
   .world-score {
