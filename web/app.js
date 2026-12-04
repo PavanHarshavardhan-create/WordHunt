@@ -165,7 +165,7 @@ function rules() {
     "How to play",
     `<p>Drag through neighbouring tiles, including diagonals. Or tap letters one at a time and press Submit. Tab to the board, use the arrow keys to move, Space to select and Enter to submit.</p>
      <p>Step back one tile to undo, or press Escape to clear. Each target has its own tiles. If a route crosses another target, try different matching letters.</p>
-     <p>Find every target. Hard boards show definitions as clues. Solo and custom boards offer hints.</p>
+     <p>Use the meanings to find every target. Hard boards also show each word’s length. Solo and custom boards offer hints.</p>
      <button onclick="setMotion(!motion);dialog.close()">${motion ? "Pause" : "Enable"} animations</button>`,
   );
 }
