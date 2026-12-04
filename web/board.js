@@ -43,8 +43,8 @@ function game() {
       </section>
       <section class="panel">
         <div id="opponent"></div>
-        <h2>${board.difficulty === "Hard" ? "Clues" : "Find these words"}</h2>
-        <small>Drag or tap adjacent tiles. Diagonals count. Each target needs separate tiles.</small>
+        <h2>Word clues</h2>
+        <small>Match each meaning to a word on the board. Diagonals count; targets use separate tiles.</small>
         <small class="swipe">Swipe to browse clues · Diagonals count</small>
         <div tabindex="0" id="targets"></div>
       </section>
@@ -81,7 +81,9 @@ function gameResult(hunt, level) {
   let missed = "";
   if (hunt.status === "timeout") {
     const remaining = hunt.targets.filter((word) => !hunt.found[word]);
-    missed = "<h3>Missed targets</h3>" + definitions(remaining);
+    missed =
+      "<h3>Unfound clues</h3>" +
+      remaining.map((word) => definition(word, "Find it")).join("");
   }
   const isDuel = hunt.mode === "duel";
   const detail = isDuel
@@ -138,7 +140,7 @@ function paintGame() {
   const hunt = state.game;
   if (hunt.status !== "playing") return;
 
-  // Put remaining targets first. On Hard, dots reveal only the word length.
+  // Keep answers hidden until a correct path is found. Hard clues also show length.
   const remaining = [];
   const found = [];
   for (const word of hunt.targets) {
@@ -146,7 +148,9 @@ function paintGame() {
       found.push(definition(word, "✓ " + word));
     } else {
       const label =
-        hunt.board.difficulty === "Hard" ? "•".repeat(word.length) : word;
+        hunt.board.difficulty === "Hard"
+          ? "•".repeat(word.length)
+          : "Find it";
       remaining.push(definition(word, label));
     }
   }

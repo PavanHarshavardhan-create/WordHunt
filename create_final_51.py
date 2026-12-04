@@ -140,11 +140,31 @@ for topic in NEW_TOPICS:
     ALL_TOPICS_FINAL[topic] = NEW_TOPICS[topic]
 
 # Write vocabulary.txt
+# Keep Community clues specific so that their meanings point to different answers.
+COMMUNITY_CLUES = {
+    "law": "A system of rules that guides a society.",
+    "tax": "Money people pay to fund public services.",
+    "aid": "Help or support given to someone.",
+    "job": "Paid work or a regular role.",
+    "vote": "A choice made in an election.",
+    "town": "A place where people live, smaller than a city.",
+    "jury": "A group that decides facts in a court case.",
+    "duty": "A responsibility someone is expected to fulfill.",
+    "mayor": "An elected leader of a town or city.",
+    "trade": "The exchange or sale of goods and services.",
+    "court": "A place where legal cases are heard.",
+    "peace": "A state without war or serious conflict.",
+}
+
 output_lines = []
 for world_name, words in ALL_TOPICS_FINAL.items():
     output_lines.append(world_name)
     for word in words:
-        definition = f"A term related to {world_name.lower()}."
+        definition = (
+            COMMUNITY_CLUES.get(word, f"A term related to {world_name.lower()}.")
+            if world_name == "Community"
+            else f"A term related to {world_name.lower()}."
+        )
         output_lines.append(f"{word} {definition}")
     output_lines.append("")
 

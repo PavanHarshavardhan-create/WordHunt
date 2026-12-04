@@ -13,18 +13,18 @@ chair A term related to everyday.
 glass A term related to everyday.
 
 Community
-law A term related to community.
-tax A term related to community.
-aid A term related to community.
-job A term related to community.
-vote A term related to community.
-town A term related to community.
-jury A term related to community.
-duty A term related to community.
-mayor A term related to community.
-trade A term related to community.
-court A term related to community.
-peace A term related to community.
+law A system of rules that guides a society.
+tax Money people pay to fund public services.
+aid Help or support given to someone.
+job Paid work or a regular role.
+vote A choice made in an election.
+town A place where people live, smaller than a city.
+jury A group that decides facts in a court case.
+duty A responsibility someone is expected to fulfill.
+mayor An elected leader of a town or city.
+trade The exchange or sale of goods and services.
+court A place where legal cases are heard.
+peace A state without war or serious conflict.
 
 Animals
 owl A term related to animals.
