@@ -1,0 +1,777 @@
+/* Shared theme. Change these colors once to update every screen. */
+@font-face {
+  font-family: DM;
+  src: url(dm-sans.woff2);
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url(fraunces.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --paper: #faf9f5;
+  --ink: #192f2a;
+  --accent: #18553e;
+  --muted: #52615b;
+  --line: #e0e1d8;
+  --heading: Fraunces, Georgia, serif;
+  --radius: 18px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    1rem/1.5 DM,
+    sans-serif;
+}
+h1,
+h2,
+h3,
+.logo,
+.mode strong,
+.task strong {
+  font-family: var(--heading);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+h1,
+h3 {
+  margin: 0;
+}
+h2 {
+  font-size: 1.65rem;
+  margin: 2rem 0 1rem;
+}
+small {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+p {
+  color: var(--muted);
+  max-width: 70ch;
+}
+.title {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+}
+.title + p {
+  margin: 0.75rem 0 1.75rem;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #bbc7bd;
+  border-radius: 11px;
+  padding: 0.65rem 1rem;
+  min-width: 0;
+  max-width: 100%;
+}
+button {
+  cursor: pointer;
+  font-weight: 600;
+  transition:
+    border-color 0.16s,
+    background-color 0.16s;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+button:hover {
+  border-color: var(--accent);
+}
+:focus-visible {
+  outline: 3px solid #ae540e;
+  outline-offset: 3px;
+}
+.primary {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.primary:hover {
+  background: #103e2d;
+}
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.25em;
+}
+.row,
+.tools,
+.bar,
+nav,
+.logo,
+.streak,
+.trail-progress,
+.eyebrow {
+  display: flex;
+  align-items: center;
+}
+.row {
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.center {
+  justify-content: center;
+}
+.between {
+  justify-content: space-between;
+  margin: 1rem 0;
+}
+.stack,
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+label {
+  min-width: 0;
+  max-width: 100%;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+input,
+select {
+  font-size: 1rem;
+  font-weight: 400;
+}
+select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 2rem;
+  background: white
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%2318553e' stroke-width='2'/%3E%3C/svg%3E")
+    right 0.7rem center / 1rem no-repeat;
+}
+
+/* Header. The menu button replaces the tabs on narrower screens. */
+header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.bar,
+#screen {
+  width: min(92%, 76rem);
+  margin: auto;
+}
+.bar {
+  justify-content: space-between;
+  min-height: 5rem;
+}
+.bar button {
+  border: 0;
+  background: none;
+  padding: 0.65rem;
+}
+.logo {
+  font-size: 1.65rem;
+  gap: 0.5rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.bar .logo,
+.bar .user {
+  padding: 0;
+}
+nav button {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+.bar button:hover,
+nav [aria-current] {
+  background: #edf3ec;
+  color: var(--accent);
+}
+.streak {
+  color: #974317;
+  background: #fdf1e2;
+  padding: 0.45rem 0.75rem;
+  border-radius: 24px;
+  font-size: 0.875rem;
+  font-weight: 650;
+  gap: 0.3rem;
+  margin-right: 0.6rem;
+}
+.streak .icon {
+  fill: #fba74e;
+  stroke: #b6541b;
+}
+.avatar,
+.badge {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 2.6rem;
+  aspect-ratio: 1;
+  background: #edf3e6;
+  font-size: 1.45rem;
+}
+.user {
+  margin-left: 0.6rem;
+  border-radius: 50%;
+}
+.user:hover {
+  outline: 2px solid var(--accent);
+}
+.menu {
+  display: none;
+}
+#screen {
+  padding: 2rem 0 4rem;
+  outline: none;
+}
+
+/* Dashboard. Keep the text on the pale left side of the artwork. */
+.hero {
+  width: 100%;
+  background: #fff1d0 url(images/journey-hero.webp) center / cover;
+  display: flex;
+  align-items: center;
+  min-height: 20rem;
+  aspect-ratio: 3.6;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.hero-copy {
+  padding: 2rem 4%;
+}
+.hero h1 {
+  font-size: clamp(3rem, 4.8vw, 4.5rem);
+  letter-spacing: -0.055em;
+  margin: 0.6rem 0;
+}
+.hero p {
+  font-size: 1.1rem;
+  margin: 0;
+  color: var(--ink);
+}
+.eyebrow {
+  gap: 0.5rem;
+  color: var(--accent);
+  font-size: 0.84rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 750;
+}
+.eyebrow .icon {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+.trail-progress {
+  gap: 1rem;
+  margin: 1.25rem 0 1.6rem;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+.trail-progress progress {
+  width: 48%;
+  min-width: 0;
+  margin: 0;
+  --track: #dccdaa;
+}
+.trail-progress span {
+  white-space: nowrap;
+}
+.hero button {
+  padding: 0.8rem 1.25rem;
+}
+.hero button .icon {
+  margin-right: 0.35rem;
+}
+.hero .primary .icon {
+  fill: currentColor;
+  width: 1rem;
+}
+.hero .mode {
+  background: #fffcf3;
+  border-color: #a9ad94;
+}
+.modes,
+.tasks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+.duel {
+  --wash: #edf4fa;
+  --edge: #cfdfe9;
+}
+.friends {
+  --wash: #fff1e5;
+  --edge: #efdaca;
+}
+.create {
+  --wash: #eff4e5;
+  --edge: #d9e2ca;
+}
+.modes button {
+  display: flex;
+  align-items: center;
+  gap: 4%;
+  padding: 1.25rem;
+  text-align: left;
+  border-radius: var(--radius);
+  border-color: var(--edge);
+  background: var(--wash);
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.97rem;
+}
+.art {
+  width: 34%;
+  mix-blend-mode: multiply;
+}
+.mode strong,
+.task strong {
+  display: block;
+  font-size: 1.5rem;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+.mode:hover,
+.panel:hover:is(button) {
+  border-color: var(--accent);
+}
+.stats,
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 1.25rem 0;
+}
+.stats button {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  text-align: left;
+  border: 0;
+  padding: 0.25rem 10%;
+  border-radius: 0;
+}
+.stats button + button {
+  border-left: 1px solid var(--line);
+}
+.stats button:hover small {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.stats strong {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+.stats small {
+  font-weight: 500;
+}
+.badge {
+  width: 3rem;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.badge .icon {
+  width: 1.55rem;
+  height: 1.55rem;
+}
+.badge.target {
+  background: #fce9e0;
+  color: #b64d23;
+}
+.badge.book-open {
+  background: #e6f1fb;
+  color: #326a9d;
+}
+.badge.trophy {
+  background: #fdf1cd;
+  color: #986510;
+}
+
+/* Lists and forms for hunts, players and collected words. */
+.panel {
+  padding: clamp(1rem, 2vw, 2rem);
+  overflow-wrap: anywhere;
+}
+.panel h2:first-child,
+.between h2 {
+  margin: 0;
+}
+.narrow {
+  max-width: 50rem;
+}
+.cards {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.cards:not(.tasks) {
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+}
+.cards button {
+  text-align: left;
+}
+.wide {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.task {
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.task strong {
+  margin: 0.6rem 0;
+}
+.filters span {
+  margin-left: auto;
+  font-weight: 600;
+}
+progress {
+  --track: #e4e8e0;
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 0.55rem;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--track);
+  overflow: hidden;
+  margin: 0.75rem 0;
+}
+progress::-webkit-progress-bar {
+  background: var(--track);
+}
+progress::-webkit-progress-value {
+  background: var(--accent);
+}
+progress::-moz-progress-bar {
+  background: var(--accent);
+}
+.setup {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  align-items: center;
+  gap: 5%;
+  max-width: 60rem;
+  margin: 2rem auto;
+  padding: 4%;
+  background: var(--wash);
+}
+.setup .art {
+  width: 90%;
+}
+.settings,
+.profile-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.profile-layout {
+  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#search {
+  width: min(100%, 28rem);
+  margin-bottom: 0.5rem;
+}
+.dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #8e9591;
+}
+.dot.on {
+  background: #248653;
+}
+#history {
+  height: 9rem;
+  overflow: auto;
+  background: var(--paper);
+  padding: 0.75rem;
+  border-radius: 10px;
+}
+#history p {
+  margin: 0.25rem 0;
+}
+#chat {
+  flex: 1;
+}
+.rank {
+  margin: 1rem 0;
+}
+.rank strong {
+  margin-left: auto;
+  color: var(--accent);
+}
+input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+}
+input:checked + .avatar {
+  outline: 3px solid var(--accent);
+}
+input:focus-visible + .avatar {
+  outline: 3px solid #ae540e;
+  outline-offset: 4px;
+}
+label .avatar {
+  cursor: pointer;
+}
+.heat {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  gap: 4px;
+  margin: 1.25rem 0;
+}
+.heat button {
+  background: var(--accent);
+  border: none;
+  border-radius: 5px;
+  padding: 0;
+  aspect-ratio: 1;
+}
+.heat button:hover,
+.heat button:focus {
+  opacity: 1 !important;
+}
+
+/* Help, confirmation, chat and short status messages. */
+dialog {
+  color: var(--ink);
+  background: white;
+  border: 0;
+  border-radius: var(--radius);
+  width: min(31rem, 94vw);
+  padding: 1.5rem;
+  overflow-wrap: anywhere;
+}
+dialog .between {
+  margin-top: 0;
+}
+dialog::backdrop {
+  background: #12281eb0;
+}
+#toast:not(:empty) {
+  position: fixed;
+  z-index: 10;
+  bottom: 1.2rem;
+  left: 50%;
+  translate: -50%;
+  width: max-content;
+  max-width: 92%;
+  padding: 0.85rem 1.25rem;
+  background: var(--ink);
+  color: white;
+  border-radius: 12px;
+}
+.still * {
+  transition: none;
+  animation: none;
+}
+
+/* Tablet. Wrap the menu onto its own row and protect the hero text. */
+@media (max-width: 74rem) {
+  .bar {
+    flex-wrap: wrap;
+  }
+  .menu {
+    display: block;
+    order: 2;
+  }
+  .tools {
+    margin-left: auto;
+  }
+  nav {
+    display: none;
+  }
+  nav.open {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    order: 3;
+    width: 100%;
+    padding: 0.75rem 0;
+  }
+  .hero {
+    background-image:
+      linear-gradient(90deg, #fff1d0 10%, #fff1d0c9 38%, transparent 60%),
+      url(images/journey-hero.webp);
+  }
+  .modes {
+    gap: 0.8rem;
+  }
+  .modes button {
+    padding: 1rem;
+  }
+  .mode strong {
+    font-size: 1.25rem;
+  }
+  .stats button {
+    padding: 0.25rem 6%;
+    gap: 0.7rem;
+  }
+}
+@media (max-width: 58rem) {
+  .hero {
+    aspect-ratio: auto;
+  }
+  .modes button {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.6rem;
+  }
+  .mode .art {
+    width: 6rem;
+  }
+  .stats,
+  .tasks {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stats {
+    row-gap: 1rem;
+  }
+  .stats button:nth-child(3) {
+    border: 0;
+  }
+  .setup,
+  .profile-layout {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .setup {
+    margin: 0 auto;
+  }
+  .setup .art {
+    width: 9rem;
+    justify-self: center;
+  }
+}
+
+/* Phones. Place the scenery above the title so neither is cropped by the other. */
+@media (max-width: 46rem) {
+  #screen {
+    padding-top: 1rem;
+  }
+  .bar {
+    min-height: 4rem;
+    padding: 0.5rem 0;
+  }
+  .bar button {
+    padding: 0.45rem;
+  }
+  .logo {
+    font-size: 1.3rem;
+    gap: 0.25rem;
+  }
+  .logo img {
+    width: 2rem;
+  }
+  .user {
+    margin-left: 0;
+  }
+  .user .avatar {
+    width: 2rem;
+    font-size: 1.1rem;
+  }
+  .streak {
+    padding: 0.25rem;
+    gap: 0.1rem;
+    margin-right: 0;
+  }
+  .streak span {
+    display: none;
+  }
+  .hero {
+    display: block;
+    background: #fff1d0;
+    border-radius: var(--radius);
+  }
+  .hero::before {
+    content: "";
+    display: block;
+    aspect-ratio: 2.25;
+    background: url(images/journey-hero.webp) right center / cover;
+  }
+  .hero-copy {
+    padding: 1.3rem;
+  }
+  .hero h1 {
+    font-size: 2.6rem;
+  }
+  .hero p {
+    font-size: 1rem;
+  }
+  .hero button {
+    padding: 0.7rem 0.8rem;
+    flex: auto;
+  }
+  .trail-progress {
+    margin: 1rem 0;
+  }
+  h2 {
+    font-size: 1.4rem;
+    margin: 1.55rem 0 0.85rem;
+  }
+  .modes,
+  .tasks {
+    grid-template-columns: 1fr;
+  }
+  .modes button {
+    flex-direction: row;
+    gap: 1rem;
+    text-align: left;
+  }
+  .mode .art {
+    width: 29%;
+    max-width: 7rem;
+  }
+  .badge {
+    width: 2.2rem;
+  }
+  .badge .icon {
+    width: 1.2rem;
+  }
+  .filters span {
+    margin-left: 0;
+  }
+}
+@media (max-width: 24rem) {
+  .bar .logo {
+    font-size: 1.1rem;
+  }
+  .bar button {
+    padding: 0.35rem;
+  }
+  nav.open {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .settings {
+    grid-template-columns: 1fr;
+  }
+  .hero-copy {
+    padding: 1rem;
+  }
+  .hero button .icon {
+    display: none;
+  }
+}

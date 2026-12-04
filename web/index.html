@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Word Hunt</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="board.css" />
+    <link rel="stylesheet" href="journey.css" />
+    <link rel="icon" href="mark.svg" />
+  </head>
+  <body>
+    <!-- app.js fills the navigation and swaps the current screen here. -->
+    <header></header>
+    <main id="screen" tabindex="-1">Loading Word Hunt…</main>
+    <noscript>Enable JavaScript to play Word Hunt.</noscript>
+    <div id="toast" role="status"></div>
+    <dialog aria-labelledby="dialog-title"></dialog>
+    <!-- Load screen functions first. app.js requests the player state last. -->
+    <script src="icons.js"></script>
+    <script src="journey.js"></script>
+    <script src="board.js"></script>
+    <script src="community.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

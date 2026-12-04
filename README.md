@@ -1,5 +1,13 @@
 # WordHunt
 
+## Play the web game
+
+Run `python server.py` here and open [Word Hunt](http://127.0.0.1:8000) in a recent browser. No package installation or internet connection is needed. For a second player, open the same address in a separate browser profile. Use this server only for trusted demos.
+
+Read the [presentation guide and judges’ Q&A](docs/Web-game-guide.md) for the rules, architecture, libraries, demo steps, tests and limitations.
+
+## Original command-line project
+
 An offline Python project for solving and generating 4 × 4 word puzzles. **Week 4** includes the tested menu, results report and mentor demo.
 
 [Final PRD](<PRD WordHunt — 4x4 Word Hunt Solver & Board Generator.md>) · [Mentor PDF](<PRD WordHunt — 4x4 Word Hunt Solver & Board Generator.pdf>)
