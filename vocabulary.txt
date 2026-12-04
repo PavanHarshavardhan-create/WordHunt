@@ -1,16 +1,16 @@
 Everyday
-cup A term related to everyday.
-key A term related to everyday.
-sun A term related to everyday.
-pen A term related to everyday.
-book A term related to everyday.
-lamp A term related to everyday.
-rain A term related to everyday.
-door A term related to everyday.
-clock A term related to everyday.
-bread A term related to everyday.
-chair A term related to everyday.
-glass A term related to everyday.
+cup A small open container used for drinking.
+key A shaped piece of metal used to open a lock.
+sun The star that gives Earth light and warmth during the day.
+pen A tool that writes using ink.
+book A set of pages bound together for reading or reference.
+lamp A device that produces light in a room.
+rain Water that falls from clouds as drops.
+door A hinged or sliding panel used to close an entrance.
+clock A device that shows the time.
+bread A baked food made from flour and water.
+chair A seat with a back, usually for one person.
+glass A hard, clear material often used to make windows or drinking vessels.
 
 Community
 law A system of rules that guides a society.
